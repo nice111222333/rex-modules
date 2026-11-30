@@ -1,0 +1,123 @@
+#!name = rex分流规则
+#!desc = rex音乐直连9条 + syemby全套8条已移入配置手贴块（插件不再包含） + okemby线路走代理2条（link00/link01） + Spotify走代理3条（本体/CDN/图片） + sextb直连 + assrt字幕直连 + 91三条已移入配置手贴块（插件不再包含） + AVDB全套16条（本体走SG组、DMM封面走JP组、播放源走代理、115直连） + 体育直播（蜘蛛·绿茵）直连6条 + 央视频直连39条 + 51吃瓜代理1条 + LTX代理1条（服方限制大陆IP） + YouTube Music走TW组2条（接口与拉流同出口），共82条。安装时提示选择PROXY对应的策略组时，选 Available。
+#!author = bob
+#!system = iOS,iPadOS,tvOS,macOS
+
+[Rule]
+# 91porn 三条（91porn.com/la.btc620.com/v2.cdn199.com → SG）已移入配置 [Rule] 顶部手贴块，插件不再包含（2026-11-27；插件规则写组名会被Loon安装映射成Available，实测无效）
+
+# 走代理
+DOMAIN-SUFFIX,killcovid2021.com,PROXY
+
+# rex音乐直连
+DOMAIN,music.163.com,DIRECT
+DOMAIN-SUFFIX,music.126.net,DIRECT
+DOMAIN,c.y.qq.com,DIRECT
+DOMAIN,m.kugou.com,DIRECT
+DOMAIN,m.kuwo.cn,DIRECT
+DOMAIN,paste.c-net.org,DIRECT
+DOMAIN-SUFFIX,uguu.se,DIRECT
+DOMAIN,litterbox.catbox.moe,DIRECT
+DOMAIN,litter.catbox.moe,DIRECT
+
+# syemby 全套 8 条（直连 mx48/dd88/de99 → DIRECT；CF vip/vip1-4 → HK 组）已移入配置 [Rule] 顶部手贴块，插件不再包含（2026-11-27）
+
+# okemby线路（挂代理）
+DOMAIN,link00.okemby.org,PROXY
+DOMAIN,link01.okemby.org,PROXY
+
+# Spotify（走代理PROXY=Available：他的账号地区已改为日本、主力出口也是日本，两边一致即可，不必钉JP组；本体、流媒体CDN、图片CDN同出口）
+DOMAIN-SUFFIX,spotify.com,PROXY
+DOMAIN-SUFFIX,spotifycdn.com,PROXY
+DOMAIN-SUFFIX,scdn.co,PROXY
+
+# sextb直连（代理出口会被Cloudflare人机验证拦截，模块会吃403）
+DOMAIN-SUFFIX,sextb.net,DIRECT
+
+# assrt字幕直连（下载直链与搜索请求的IP绑定，搜索和下载必须同出口）
+DOMAIN-SUFFIX,assrt.net,DIRECT
+
+# AVDB / JavDB本体（必须非日本节点，走SG策略组）
+DOMAIN-SUFFIX,javdb.com,SG
+DOMAIN-SUFFIX,jdforrepam.com,SG
+DOMAIN-SUFFIX,c0.jdbstatic.com,SG
+DOMAIN-SUFFIX,tp.spfcas.com,SG
+
+# AVDB / DMM封面与元数据图（必须日本节点，走JP策略组）
+DOMAIN-SUFFIX,pics.dmm.co.jp,JP
+DOMAIN-SUFFIX,awsimgsrc.dmm.co.jp,JP
+DOMAIN-SUFFIX,image.mgstage.com,JP
+
+# AVDB播放源（走代理）
+DOMAIN-SUFFIX,jable.tv,PROXY
+DOMAIN-SUFFIX,memojav.com,PROXY
+DOMAIN-SUFFIX,memojav.org,PROXY
+DOMAIN-SUFFIX,memojav.net,PROXY
+DOMAIN-SUFFIX,javp.cc,PROXY
+DOMAIN-SUFFIX,javp.cc.cd,PROXY
+DOMAIN-SUFFIX,missav.ai,PROXY
+DOMAIN-SUFFIX,fourhoi.com,PROXY
+
+# 115网盘直连（一条suffix覆盖115.com及全部子域名）
+DOMAIN-SUFFIX,115.com,DIRECT
+
+# YouTube Music（接口走music.youtube.com、拉流走googlevideo.com，两者必须同出口：YouTube的流地址与协商IP绑定。指到TW组，内容地区为台湾；香港节点实测被YouTube压制为空货架。注意：这两条会被配置/远程规则抢先，仅作备份，生效靠配置[Rule]顶部同名行；googlevideo也是普通YouTube App的拉流域名，App播放会一并走TW）
+DOMAIN,music.youtube.com,TW
+DOMAIN-SUFFIX,googlevideo.com,TW
+
+# 体育直播（蜘蛛·绿茵）直连（国内源，模块作者要求直连）
+DOMAIN-SUFFIX,k8v4dh4.app,DIRECT
+DOMAIN-SUFFIX,zzzb.tv,DIRECT
+DOMAIN-SUFFIX,zzzb93vip.app,DIRECT
+DOMAIN-SUFFIX,zzzb138vip.app,DIRECT
+DOMAIN-SUFFIX,9939.com,DIRECT
+DOMAIN-SUFFIX,9939zb4.app,DIRECT
+
+# 央视频直播直连（Gary's Club v11.3官方规则集，全量并入，含局域网直连）
+DOMAIN-SUFFIX,cctv.cn,DIRECT
+DOMAIN-SUFFIX,cctv.com,DIRECT
+DOMAIN-SUFFIX,cctvpic.com,DIRECT
+DOMAIN-SUFFIX,citvc.com,DIRECT
+DOMAIN-SUFFIX,yangshipin.cn,DIRECT
+DOMAIN-SUFFIX,cntv.cn,DIRECT
+DOMAIN-SUFFIX,cntv.com,DIRECT
+DOMAIN-SUFFIX,qqlive.com,DIRECT
+DOMAIN-SUFFIX,myqcloud.com,DIRECT
+DOMAIN-SUFFIX,gtimg.cn,DIRECT
+DOMAIN-SUFFIX,smtcdns.net,DIRECT
+DOMAIN-SUFFIX,smtcdns.com,DIRECT
+DOMAIN-SUFFIX,tcdnlive.com,DIRECT
+DOMAIN-SUFFIX,alicdn.com,DIRECT
+DOMAIN-SUFFIX,alikunlun.com,DIRECT
+DOMAIN-SUFFIX,wscdns.com,DIRECT
+DOMAIN-SUFFIX,chinanetcenter.com,DIRECT
+DOMAIN-SUFFIX,bdydns.com,DIRECT
+DOMAIN-SUFFIX,ksyungslb.com,DIRECT
+DOMAIN-SUFFIX,ks-cdn.com,DIRECT
+DOMAIN-KEYWORD,liveali,DIRECT
+DOMAIN-KEYWORD,liveten,DIRECT
+DOMAIN-KEYWORD,bklive,DIRECT
+DOMAIN-KEYWORD,livehw,DIRECT
+DOMAIN-KEYWORD,livebd,DIRECT
+DOMAIN-KEYWORD,livews,DIRECT
+DOMAIN-KEYWORD,kunlun,DIRECT
+DOMAIN,localhost,DIRECT
+DOMAIN-SUFFIX,localhost,DIRECT
+DOMAIN-SUFFIX,local,DIRECT
+DOMAIN-SUFFIX,lan,DIRECT
+IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
+IP-CIDR6,::1/128,DIRECT,no-resolve
+IP-CIDR6,fc00::/7,DIRECT,no-resolve
+IP-CIDR6,fe80::/10,DIRECT,no-resolve
+
+# 51吃瓜（模块作者建议走代理）
+DOMAIN-SUFFIX,chigua.com,PROXY
+
+# LTX（服方限制大陆IP，直连403、不封号，走代理即可）
+DOMAIN-SUFFIX,niubi.us.kg,PROXY
+
+
