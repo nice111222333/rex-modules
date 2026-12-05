@@ -57,7 +57,7 @@ WidgetMetadata = {
     description: '91short 短视频：最新短视频、国产高清、标签片单与站内搜索，点开即播（HLS 直链）。按 Rex 最新模块规范（0.0.7 内核）编写，可在首页开启沉浸模式观看。站方封面是加密图，需要先把配套的封面解密 Worker 部署到你自己的 Cloudflare Workers，再把 Worker 根地址填进本模块设置的「封面中转地址」，封面才会显示；不填不影响播放。站点线路（cn8 等）失效时，可在设置里把「站点地址」换成站方最新线路。',
     author: 'v7777',
     site: 'https://cn8.91short.com',
-    version: "0.1.0",
+    version: "0.1.1",
     requiredVersion: '0.0.7',
     contentType: 'video',
     iconurl: 'https://icon-2.dd.frcfwb.cn/no/logo.png',
@@ -128,6 +128,26 @@ WidgetMetadata = {
             ]
         },
         {
+            id: 'loadKeywordList',
+            title: '关键词片单',
+            subtitle: '按关键词聚合的短视频（首页栏目用）',
+            functionName: 'loadKeywordList',
+            cacheDuration: 1800,
+            params: [
+                {
+                    name: 'keyword',
+                    title: '关键词',
+                    type: 'input',
+                    description: '首页栏目注入的关键词，如 美女正妹 / 91大神 / 国产AV / 门事件'
+                },
+                {
+                    name: 'page',
+                    title: '页码',
+                    type: 'page'
+                }
+            ]
+        },
+        {
             type: 'stream',
             id: 'loadResource',
             title: '播放资源',
@@ -182,10 +202,10 @@ function s() {
         relay: t
     };
 }
-function u(e, t) {
+function d(e, t) {
     return e ? t ? `${t}/img?u=${encodeURIComponent(e)}` : e : '';
 }
-function d(e, r) {
+function u(e, r) {
     return t(function*() {
         let t = yield Widget.http.get(e, {
             headers: {
@@ -208,25 +228,25 @@ function p(e) {
             let s = c[1];
             if (i.has(s)) return;
             i.add(s);
-            let u = (l.attr('title') || '').trim();
-            u || (u = (o.find('.module-item-title').first().text() || '').trim()), u || (u = (o.find('img').first().attr('alt') || '').trim());
-            let d = (o.find('img').first().attr('data-cover') || '').trim(), p = [], h = (o.find('.module-item-caption').first().text() || '').replace(/\s+/g, ' ').trim();
-            h && p.push(h);
-            let m = (o.find('.module-item-ru').first().text() || '').replace(/\s+/g, ' ').trim();
-            if (m && m !== h && p.push(m), d) try {
-                Widget.storage.set(`cover:${s}`, d);
+            let d = (l.attr('title') || '').trim();
+            d || (d = (o.find('.module-item-title').first().text() || '').trim()), d || (d = (o.find('img').first().attr('alt') || '').trim());
+            let u = (o.find('img').first().attr('data-cover') || '').trim(), p = [], m = (o.find('.module-item-caption').first().text() || '').replace(/\s+/g, ' ').trim();
+            m && p.push(m);
+            let h = (o.find('.module-item-ru').first().text() || '').replace(/\s+/g, ' ').trim();
+            if (h && h !== m && p.push(h), u) try {
+                Widget.storage.set(`cover:${s}`, u);
             } catch (e) {}
             r.push({
                 id: s,
-                title: u || `短视频 ${s}`,
-                cover: d,
+                title: d || `短视频 ${s}`,
+                cover: u,
                 caption: p.join(' · ')
             });
         }), r;
     })();
 }
-function h(e, t) {
-    let n = u(e.cover, t);
+function m(e, t) {
+    let n = d(e.cover, t);
     return i(r({
         id: e.id,
         type: 'detail',
@@ -242,7 +262,7 @@ function h(e, t) {
         subtitle: e.caption || void 0
     });
 }
-function m(e) {
+function h(e) {
     let t = /<script[^>]*name="cc"[^>]*>\s*(\/m_sns\/[^<\s]+)\s*<\/script>/.exec(e);
     return t || (t = /url\s*=\s*"(\/m_sns\/[^"]+)"/.exec(e)) || (t = /(\/m_sns\/[A-Za-z0-9_/?=&%.-]+)/.exec(e)) ? t[1].trim() : '';
 }
@@ -263,11 +283,11 @@ function g(e, t) {
 function y(e, r, i, n, o) {
     return t(function*() {
         if (i <= 1) {
-            let t = yield d(n + r, n), i = yield p(t), l = m(t);
+            let t = yield u(n + r, n), i = yield p(t), l = h(t);
             try {
                 l && Widget.storage.set(`nx:${e}:2`, l);
             } catch (e) {}
-            return i.map((e)=>h(e, o));
+            return i.map((e)=>m(e, o));
         }
         let t = '';
         try {
@@ -276,7 +296,7 @@ function y(e, r, i, n, o) {
             t = '';
         }
         if (!t) {
-            let o = yield d(n + r, n), l = m(o), a = 1;
+            let o = yield u(n + r, n), l = h(o), a = 1;
             for(; a < i && l;){
                 a += 1;
                 try {
@@ -286,15 +306,15 @@ function y(e, r, i, n, o) {
                     t = l;
                     break;
                 }
-                l = m(o = yield d(n + l, n));
+                l = h(o = yield u(n + l, n));
             }
             if (!t) return [];
         }
-        let l = yield d(n + t, n), a = yield p(l), c = m(l);
+        let l = yield u(n + t, n), a = yield p(l), c = h(l);
         try {
             c && Widget.storage.set(`nx:${e}:${i + 1}`, c);
         } catch (e) {}
-        return a.map((e)=>h(e, o));
+        return a.map((e)=>m(e, o));
     })();
 }
 function b(e, r) {
@@ -325,11 +345,19 @@ loadLatest = (e)=>t(function*() {
         ];
         let o = `/short/label_related_list/${encodeURIComponent(n)}`;
         return b('标签片单', ()=>y(`label:${n}`, o, i, t, r));
+    })(), loadKeywordList = (e)=>t(function*() {
+        let { base: r, relay: i } = c(e), n = (e.keyword || '').trim();
+        return n ? b(`关键词 · ${n}`, ()=>t(function*() {
+                let e = yield u(`${r}/search?wd=${encodeURIComponent(n)}`, r);
+                return (yield p(e)).map((e)=>m(e, i));
+            })()) : [
+            g('关键词片单：没有关键词', '这个分区由首页栏目注入关键词打开；在模块里直接点进来时没有关键词可用。')
+        ];
     })(), search = (e)=>t(function*() {
         let { base: r, relay: i } = c(e), n = (e.keyword || e.title || e.query || '').trim();
         return n ? b('搜索', ()=>t(function*() {
-                let e = yield d(`${r}/search?wd=${encodeURIComponent(n)}`, r);
-                return (yield p(e)).map((e)=>h(e, i));
+                let e = yield u(`${r}/search?wd=${encodeURIComponent(n)}`, r);
+                return (yield p(e)).map((e)=>m(e, i));
             })()) : [];
     })(), loadDetail = (e)=>t(function*() {
         let t = (null != e ? e : '').trim();
@@ -343,9 +371,9 @@ loadLatest = (e)=>t(function*() {
         };
         let o = /short91:([A-Za-z0-9_-]+)/.exec(t) || /\/short\/([A-Za-z0-9_-]+)/.exec(t);
         if (!o) return [];
-        let l = o[1], { base: a, relay: c } = s(), m = '';
+        let l = o[1], { base: a, relay: c } = s(), h = '';
         try {
-            m = yield d(`${a}/short/${l}`, a);
+            h = yield u(`${a}/short/${l}`, a);
         } catch (o) {
             console.log(`${n} loadDetail ${l} 取页失败: ${(null == o ? void 0 : o.message) || o}`);
             let e = '';
@@ -354,7 +382,7 @@ loadLatest = (e)=>t(function*() {
             } catch (t) {
                 e = '';
             }
-            let t = u(e, c);
+            let t = d(e, c);
             return i(r({
                 id: l,
                 type: 'detail',
@@ -370,7 +398,7 @@ loadLatest = (e)=>t(function*() {
                 description: '详情页这次没打开，但播放不依赖详情——直接点播放即可。若反复失败，可能是线路域名已变更，去模块设置里换最新「站点地址」。'
             });
         }
-        let f = yield Widget.html.load(m), g = (f('title').first().text() || '').trim();
+        let f = yield Widget.html.load(h), g = (f('title').first().text() || '').trim();
         (g = g.replace(/\s*-\s*91短视频\s*$/, '').replace(/_+$/, '').trim()) || (g = `短视频 ${l}`);
         let y = [], b = new Set();
         f('a[href*="label_related_list/"]').each((e, t)=>{
@@ -396,22 +424,22 @@ loadLatest = (e)=>t(function*() {
                 title: o
             });
         });
-        let v = '';
+        let $ = '';
         try {
-            v = String(Widget.storage.get(`cover:${l}`) || '');
+            $ = String(Widget.storage.get(`cover:${l}`) || '');
         } catch (e) {
-            v = '';
+            $ = '';
         }
-        let $ = u(v, c), x = (yield p(m)).filter((e)=>e.id !== l).slice(0, 12).map((e)=>h(e, c)), k = [];
+        let v = d($, c), x = (yield p(h)).filter((e)=>e.id !== l).slice(0, 12).map((e)=>m(e, c)), k = [];
         return y.length > 0 && k.push(`标签：${y.map((e)=>e.title).join('、')}`), k.push(`来源：${a}/short/${l}`), i(r({
             id: l,
             type: 'detail',
             title: g,
             link: `short91:${l}`
-        }, $ ? {
-            posterPath: $,
-            coverUrl: $,
-            backdropPath: $,
+        }, v ? {
+            posterPath: v,
+            coverUrl: v,
+            backdropPath: v,
             coverRatio: 0.5625
         } : {}), {
             mediaType: 'movie',
@@ -428,7 +456,7 @@ loadLatest = (e)=>t(function*() {
         }
         if (!o) return console.log(`${n} loadResource 无 id`), [];
         try {
-            let e = yield d(`${i}/short/${o}`, i), t = /(?:t2player|player)\.html\?url=([^"'&\s]+)/.exec(e);
+            let e = yield u(`${i}/short/${o}`, i), t = /(?:t2player|player)\.html\?url=([^"'&\s]+)/.exec(e);
             if (t) {
                 let e = t[1];
                 try {
