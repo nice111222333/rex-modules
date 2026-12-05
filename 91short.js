@@ -57,7 +57,7 @@ WidgetMetadata = {
     description: '91short 短视频：最新短视频、国产高清、标签片单与站内搜索，点开即播（HLS 直链）。按 Rex 最新模块规范（0.0.7 内核）编写，可在首页开启沉浸模式观看。站方封面是加密图，需要先把配套的封面解密 Worker 部署到你自己的 Cloudflare Workers，再把 Worker 根地址填进本模块设置的「封面中转地址」，封面才会显示；不填不影响播放。站点线路（cn8 等）失效时，可在设置里把「站点地址」换成站方最新线路。',
     author: 'v7777',
     site: 'https://cn8.91short.com',
-    version: "0.2.3",
+    version: "0.2.4",
     requiredVersion: '0.0.7',
     contentType: 'video',
     iconurl: 'https://icon-2.dd.frcfwb.cn/no/logo.png',
@@ -481,9 +481,12 @@ function d(e, i = 'short') {
     return t(function*() {
         let t = yield Widget.html.load(e), r = [], l = new Set();
         return t('.module-item').each((e, n)=>{
-            let a = t(n), o = a.find('film' === i ? 'a[href*="/film/"]' : 'a[href*="/short/"]').first(), c = (o.attr('href') || '').trim(), s = ('film' === i ? /\/film\/([A-Za-z0-9_-]+)/ : /\/short\/([A-Za-z0-9_-]+)/).exec(c);
+            let a = t(n), o = a.find('film' === i ? 'a[href*="/film/"]' : 'a[href*="/short/"]').first(), c = (o.attr('href') || '').trim(), s = ('film' === i ? /\/film\/([A-Za-z0-9_%=-]+)/ : /\/short\/([A-Za-z0-9_%=-]+)/).exec(c);
             if (!s) return;
             let u = s[1];
+            try {
+                u = decodeURIComponent(u);
+            } catch (e) {}
             if (l.has(u)) return;
             l.add(u);
             let m = (o.attr('title') || '').trim();
@@ -748,9 +751,13 @@ loadLatest = (e)=>t(function*() {
             mediaType: 'movie',
             description: "这是按 Rex 0.0.7 新内核重写的 91short 模块：数据来自站方公开网页，点开视频即可播放（HLS 直链）。\n封面：站方封面是 AES 加密图，必须经你自部署的封面解密 Worker 中转才显示——把 Worker 根地址填进模块设置的「封面中转地址」即可；不填不影响播放。\n线路：当前线路域名失效时，在设置里把「站点地址」换成站方最新线路（如 cn9）。\n标签：在详情页点标签可打开对应标签片单。"
         };
-        let n = /^film91:/.test(t) || /\/film\//.test(t), a = n ? /film91:([A-Za-z0-9_-]+)/.exec(t) || /\/film\/([A-Za-z0-9_-]+)/.exec(t) : /short91:([A-Za-z0-9_-]+)/.exec(t) || /\/short\/([A-Za-z0-9_-]+)/.exec(t);
+        let n = /^film91:/.test(t) || /\/film\//.test(t), a = n ? /film91:([A-Za-z0-9_%=-]+)/.exec(t) || /\/film\/([A-Za-z0-9_%=-]+)/.exec(t) : /short91:([A-Za-z0-9_%=-]+)/.exec(t) || /\/short\/([A-Za-z0-9_%=-]+)/.exec(t);
         if (!a) return [];
-        let o = a[1], c = n ? 'film' : 'short', f = n ? 'film91' : 'short91', h = n ? `fcover:${o}` : `cover:${o}`, g = n ? 1.49 : 0.5625, { base: y, relay: b } = s(), _ = '';
+        let o = a[1];
+        try {
+            o = decodeURIComponent(o);
+        } catch (e) {}
+        let c = n ? 'film' : 'short', f = n ? 'film91' : 'short91', h = n ? `fcover:${o}` : `cover:${o}`, g = n ? 1.49 : 0.5625, { base: y, relay: b } = s(), _ = '';
         try {
             _ = yield m(`${y}/${c}/${o}`, y);
         } catch (n) {
@@ -830,8 +837,13 @@ loadLatest = (e)=>t(function*() {
         var t;
         let i = s(), r = (null == e ? void 0 : e.baseUrl) ? a(e.baseUrl) : i.base, n = String(null != (t = null == e ? void 0 : e.id) ? t : '').trim(), o = /^film91:/.test(String((null == e ? void 0 : e.link) || ''));
         if (!n && (null == e ? void 0 : e.link)) {
-            let t = /short91:([A-Za-z0-9_-]+)/.exec(String(e.link)) || /\/short\/([A-Za-z0-9_-]+)/.exec(String(e.link)) || /film91:([A-Za-z0-9_-]+)/.exec(String(e.link)) || /\/film\/([A-Za-z0-9_-]+)/.exec(String(e.link));
-            t && (n = t[1]);
+            let t = /short91:([A-Za-z0-9_%=-]+)/.exec(String(e.link)) || /\/short\/([A-Za-z0-9_%=-]+)/.exec(String(e.link)) || /film91:([A-Za-z0-9_%=-]+)/.exec(String(e.link)) || /\/film\/([A-Za-z0-9_%=-]+)/.exec(String(e.link));
+            if (t) {
+                n = t[1];
+                try {
+                    n = decodeURIComponent(n);
+                } catch (e) {}
+            }
         }
         if (n && !o) try {
             o = 'film' === String(Widget.storage.get(`kind:${n}`) || '');
