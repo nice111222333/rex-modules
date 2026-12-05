@@ -57,7 +57,7 @@ WidgetMetadata = {
     description: '91short 短视频：最新短视频、国产高清、标签片单与站内搜索，点开即播（HLS 直链）。按 Rex 最新模块规范（0.0.7 内核）编写，可在首页开启沉浸模式观看。站方封面是加密图，需要先把配套的封面解密 Worker 部署到你自己的 Cloudflare Workers，再把 Worker 根地址填进本模块设置的「封面中转地址」，封面才会显示；不填不影响播放。站点线路（cn8 等）失效时，可在设置里把「站点地址」换成站方最新线路。',
     author: 'v7777',
     site: 'https://cn8.91short.com',
-    version: "0.2.1",
+    version: "0.2.2",
     requiredVersion: '0.0.7',
     contentType: 'video',
     iconurl: 'https://icon-2.dd.frcfwb.cn/no/logo.png',
@@ -630,7 +630,7 @@ loadLatest = (e)=>t(function*() {
     })(), loadCarousel = (e)=>t(function*() {
         let { base: n, relay: l } = c(e);
         return b('精选轮播', ()=>t(function*() {
-                return (yield y('latest', '/', 1, n, l)).slice(0, 6).map((e)=>r(i({}, e), {
+                return (yield y('latest', '/', 1, n, l)).slice(0, 10).map((e)=>r(i({}, e), {
                         description: e.title
                     }));
             })());
