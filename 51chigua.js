@@ -57,7 +57,7 @@ WidgetMetadata = {
     description: '51吃瓜：最新发布、每日大赛、网黄合集、热门大瓜、必看大瓜、成人视频、国产视频、探花精选、学生校园、网红黑料、明星爆料等频道，全站分类与全局搜索，多视频帖子自动拆集。按 Rex 最新模块规范（0.0.7 内核）编写。站方封面是加密图：把你为 51吃瓜部署的封面解密 Worker 根地址填进本模块设置的「封面解密代理」，封面与剧照才会显示（与官方模块共用同一个 Worker 即可）；不填不影响播放。线路失效时可在设置里更换「站点地址」。',
     author: 'v7777',
     site: 'https://51cg1.com',
-    version: "0.1.1",
+    version: "0.1.2",
     requiredVersion: '0.0.7',
     contentType: 'video',
     iconurl: 'https://51cg1.com/usr/themes/Mirages/images/logo-1.png',
@@ -706,10 +706,10 @@ loadDetail = (e)=>t(function*() {
                 if (!e.includes('/common/') && (n.includes(e) || n.push(e), n.length >= 12)) break;
             }
             return n;
-        })(b).map((e)=>d(e, s)), P = O.map((e, t)=>i(r({
+        })(b).map((e)=>d(e, s)), P = O.length > 1 ? O.map((e, t)=>i(r({
                 id: `${g}:${t}`,
                 type: 'detail',
-                title: O.length > 1 ? `第${t + 1}集` : v,
+                title: `第${t + 1}集`,
                 link: `cg51:${g}:${t}`
             }, j ? {
                 posterPath: j,
@@ -720,7 +720,7 @@ loadDetail = (e)=>t(function*() {
                 mediaType: 'movie',
                 season: 1,
                 episode: t + 1
-            })), N = h(b).filter((e)=>e.id !== g).slice(0, 10).map((e)=>f(e, s));
+            })) : [], N = h(b).filter((e)=>e.id !== g).slice(0, 10).map((e)=>f(e, s));
         return r(i(r({
             id: g,
             type: 'detail',
