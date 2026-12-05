@@ -1,6 +1,6 @@
-function e(e, t, r, i, n, a, l) {
+function e(e, t, r, i, n, l, a) {
     try {
-        var c = e[a](l), o = c.value;
+        var c = e[l](a), o = c.value;
     } catch (e) {
         r(e);
         return;
@@ -10,13 +10,13 @@ function e(e, t, r, i, n, a, l) {
 function t(t) {
     return function() {
         var r = this, i = arguments;
-        return new Promise(function(n, a) {
-            var l = t.apply(r, i);
+        return new Promise(function(n, l) {
+            var a = t.apply(r, i);
             function c(t) {
-                e(l, n, a, c, o, "next", t);
+                e(a, n, l, c, o, "next", t);
             }
             function o(t) {
-                e(l, n, a, c, o, "throw", t);
+                e(a, n, l, c, o, "throw", t);
             }
             c(void 0);
         });
@@ -57,7 +57,7 @@ WidgetMetadata = {
     description: '51吃瓜：最新发布、每日大赛、网黄合集、热门大瓜、必看大瓜、成人视频、国产视频、探花精选、学生校园、网红黑料、明星爆料等频道，全站分类与全局搜索，多视频帖子自动拆集。按 Rex 最新模块规范（0.0.7 内核）编写。站方封面是加密图：把你为 51吃瓜部署的封面解密 Worker 根地址填进本模块设置的「封面解密代理」，封面与剧照才会显示（与官方模块共用同一个 Worker 即可）；不填不影响播放。线路失效时可在设置里更换「站点地址」。',
     author: 'v7777',
     site: 'https://51cg1.com',
-    version: "0.1.0",
+    version: "0.1.1",
     requiredVersion: '0.0.7',
     contentType: 'video',
     iconurl: 'https://51cg1.com/usr/themes/Mirages/images/logo-1.png',
@@ -324,7 +324,7 @@ WidgetMetadata = {
         ]
     }
 };
-let n = '[51chigua]', a = 'https://51cg1.com', l = new Set([
+let n = '[51chigua]', l = 'https://51cg1.com', a = new Set([
     '187826',
     '144493'
 ]), c = [
@@ -435,15 +435,15 @@ let n = '[51chigua]', a = 'https://51cg1.com', l = new Set([
 ];
 function o(e) {
     let t = String(e || '').trim().replace(/\/+$/, '');
-    return /^https?:\/\//i.test(t) ? t : a;
+    return /^https?:\/\//i.test(t) ? t : l;
 }
 function s(e) {
     return String(e || '').trim().replace(/\/+$/, '');
 }
 function u() {
-    let e = a, t = '';
+    let e = l, t = '';
     try {
-        e = o(String(Widget.storage.get('cg:baseUrl') || a)), t = s(String(Widget.storage.get('cg:coverRelay') || ''));
+        e = o(String(Widget.storage.get('cg:baseUrl') || l)), t = s(String(Widget.storage.get('cg:coverRelay') || ''));
     } catch (e) {}
     return {
         base: e,
@@ -485,10 +485,10 @@ function h(e) {
     let t, r = [], i = new Set(), n = /id="post-card-(\d+)"/g;
     for(; null !== (t = n.exec(e));){
         let n = t[1];
-        if (i.has(n) || l.has(n)) continue;
-        let a = e.slice(t.index, t.index + 3200), c = /post-card-title[^>]*>([\s\S]*?)<\/h2>/.exec(a), o = c ? m(c[1]) : '';
+        if (i.has(n) || a.has(n)) continue;
+        let l = e.slice(t.index, t.index + 3200), c = /post-card-title[^>]*>([\s\S]*?)<\/h2>/.exec(l), o = c ? m(c[1]) : '';
         if (!o) continue;
-        let s = /(?:x|z)-bg-loader-url="(https?:\/\/[^"]+)"/.exec(a), u = s ? s[1] : '', g = /datetime="(\d{4}-\d{2}-\d{2})/.exec(a), d = /itemprop="commentCount"[^>]*>([\d,]+)</.exec(a);
+        let s = /(?:x|z)-bg-loader-url="(https?:\/\/[^"]+)"/.exec(l), u = s ? s[1] : '', g = /datetime="(\d{4}-\d{2}-\d{2})/.exec(l), d = /itemprop="commentCount"[^>]*>([\d,]+)</.exec(l);
         if (i.add(n), r.push({
             id: n,
             title: o,
@@ -502,8 +502,8 @@ function h(e) {
     return r;
 }
 function f(e, t) {
-    let n = d(e.cover, t), a = [];
-    return e.date && a.push(e.date), e.comments && a.push(`${e.comments} 评论`), i(r({
+    let n = d(e.cover, t), l = [];
+    return e.date && l.push(e.date), e.comments && l.push(`${e.comments} 评论`), i(r({
         id: e.id,
         type: 'detail',
         title: e.title,
@@ -515,7 +515,7 @@ function f(e, t) {
         coverRatio: 1.78
     } : {}), {
         mediaType: 'movie',
-        subtitle: a.join(' · ') || void 0
+        subtitle: l.join(' · ') || void 0
     });
 }
 function y(e) {
@@ -551,21 +551,21 @@ function j(e, r) {
 function k(e) {
     let t = [], r = "data-config='", i = 0;
     for(;;){
-        let a = e.indexOf(r, i);
-        if (a < 0) break;
-        let l = a + r.length, c = 0, o = !1, s = !1, u = -1;
-        for(; l < e.length; l++){
-            let t = e[l];
+        let l = e.indexOf(r, i);
+        if (l < 0) break;
+        let a = l + r.length, c = 0, o = !1, s = !1, u = -1;
+        for(; a < e.length; a++){
+            let t = e[a];
             if (o) s ? s = !1 : '\\' === t ? s = !0 : '"' === t && (o = !1);
             else if ('"' === t) o = !0;
             else if ('{' === t) c++;
             else if ('}' === t && 0 == --c) {
-                u = l;
+                u = a;
                 break;
             }
         }
         if (u < 0) break;
-        let g = e.slice(a + r.length, u + 1);
+        let g = e.slice(l + r.length, u + 1);
         i = u + 1;
         try {
             var n;
@@ -574,6 +574,14 @@ function k(e) {
         } catch (e) {}
     }
     return t;
+}
+function w(e, t) {
+    if (t.length) try {
+        Widget.storage.set(`play:${e}`, JSON.stringify({
+            t: Date.now(),
+            urls: t
+        }));
+    } catch (e) {}
 }
 loadLatest = (e)=>t(function*() {
         let { base: t, relay: r } = g(e || {});
@@ -601,8 +609,8 @@ loadLatest = (e)=>t(function*() {
     })(), cg_whmx = (e)=>t(function*() {
         return j(e, 'whmx');
     })(), loadGenreList = (e)=>t(function*() {
-        let { base: t, relay: r } = g(e || {}), i = String((null == e ? void 0 : e.genreId) || '').trim(), a = y(e || {});
-        return i ? i.startsWith('tag:') ? b(x(t, i.slice(4), a), t, r) : /^[a-z0-9]+$/.test(i) ? b(v(t, i, a), t, r) : (console.log(`${n} loadGenreList 未知 genreId: ${i}`), []) : (console.log(`${n} loadGenreList 无 genreId`), []);
+        let { base: t, relay: r } = g(e || {}), i = String((null == e ? void 0 : e.genreId) || '').trim(), l = y(e || {});
+        return i ? i.startsWith('tag:') ? b(x(t, i.slice(4), l), t, r) : /^[a-z0-9]+$/.test(i) ? b(v(t, i, l), t, r) : (console.log(`${n} loadGenreList 未知 genreId: ${i}`), []) : (console.log(`${n} loadGenreList 无 genreId`), []);
     })(), loadAllCategories = (e)=>t(function*() {
         return g(e || {}), c.map(([e, t])=>({
                 id: e,
@@ -625,27 +633,27 @@ loadLatest = (e)=>t(function*() {
                 '热门大瓜',
                 v(t, 'rdsj', 1)
             ]
-        ], a = [];
+        ], l = [];
         for (let [, e] of i)try {
             let r = yield p(e, t);
-            a.push(h(r));
+            l.push(h(r));
         } catch (t) {
-            console.log(`${n} loadCarousel 抓取失败 ${e}: ${(null == t ? void 0 : t.message) || t}`), a.push([]);
+            console.log(`${n} loadCarousel 抓取失败 ${e}: ${(null == t ? void 0 : t.message) || t}`), l.push([]);
         }
-        let l = [], c = new Set(), o = 0;
-        for(; l.length < 10;){
+        let a = [], c = new Set(), o = 0;
+        for(; a.length < 10;){
             let e = !1;
             for(let t = 0; t < i.length; t++){
-                let n = a[t][o];
+                let n = l[t][o];
                 if (!n || (e = !0, c.has(n.id))) continue;
                 c.add(n.id);
                 let s = f(n, r);
-                if (s.subtitle = i[t][0], s.description = n.title, l.push(s), l.length >= 10) break;
+                if (s.subtitle = i[t][0], s.description = n.title, a.push(s), a.length >= 10) break;
             }
             if (!e) break;
             o++;
         }
-        return l;
+        return a;
     })(), search = (e)=>t(function*() {
         let { base: t, relay: r } = g(e || {}), i = String((null == e ? void 0 : e.keyword) || (null == e ? void 0 : e.title) || (null == e ? void 0 : e.query) || '').trim();
         return i ? b(x(t, i, y(e || {})), t, r) : [];
@@ -662,8 +670,8 @@ let _ = [
 ];
 loadDetail = (e)=>t(function*() {
         var t;
-        let a, l = String(e || ''), c = /^(?:cg51:)?(\d+)$/.exec(l.trim()), { base: o, relay: s } = u();
-        if (!c) return console.log(`${n} loadDetail 非本站 link，沉默: ${l.slice(0, 60)}`), [];
+        let l, a = String(e || ''), c = /^(?:cg51:)?(\d+)$/.exec(a.trim()), { base: o, relay: s } = u();
+        if (!c) return console.log(`${n} loadDetail 非本站 link，沉默: ${a.slice(0, 60)}`), [];
         let g = c[1], y = '';
         try {
             y = String(Widget.storage.get(`cover:${g}`) || '');
@@ -689,17 +697,19 @@ loadDetail = (e)=>t(function*() {
                 description: '详情页这次没打开，但播放不依赖详情——直接点播放即可。若反复失败，可能是线路域名已变更，去模块设置里换最新「站点地址」。'
             });
         }
-        let $ = /<h1 class="post-title[^"]*"[^>]*>([\s\S]*?)<\/h1>/.exec(b) || /itemprop="headline" content="([^"]+)"/.exec(b) || /<title>([^<]+)<\/title>/.exec(b), v = $ ? m($[1]).replace(/\s*\|\s*51吃瓜网.*$/, '').trim() : `帖子 ${g}`, x = /itemprop="image" content="(https?:\/\/[^"]+)"/.exec(b), j = d(x ? x[1] : y, s), w = (t = b, (a = /data-video_tag_name="([^"]*)"/.exec(t)) ? a[1].split(',').map((e)=>e.trim()).filter((e)=>e && '51吃瓜' !== e && '51吃瓜网' !== e) : []), S = k(b), O = (function(e) {
-            let t, r = e.indexOf('post-content'), i = r >= 0 ? e.slice(r) : e, n = [], a = /(?:x|z)-image-loader-url="(https?:\/\/[^"]+)"/g;
-            for(; null !== (t = a.exec(i));){
+        let $ = /<h1 class="post-title[^"]*"[^>]*>([\s\S]*?)<\/h1>/.exec(b) || /itemprop="headline" content="([^"]+)"/.exec(b) || /<title>([^<]+)<\/title>/.exec(b), v = $ ? m($[1]).replace(/\s*\|\s*51吃瓜网.*$/, '').trim() : `帖子 ${g}`, x = /itemprop="image" content="(https?:\/\/[^"]+)"/.exec(b), j = d(x ? x[1] : y, s), S = (t = b, (l = /data-video_tag_name="([^"]*)"/.exec(t)) ? l[1].split(',').map((e)=>e.trim()).filter((e)=>e && '51吃瓜' !== e && '51吃瓜网' !== e) : []), O = k(b);
+        w(g, O);
+        let D = (function(e) {
+            let t, r = e.indexOf('post-content'), i = r >= 0 ? e.slice(r) : e, n = [], l = /(?:x|z)-image-loader-url="(https?:\/\/[^"]+)"/g;
+            for(; null !== (t = l.exec(i));){
                 let e = t[1];
                 if (!e.includes('/common/') && (n.includes(e) || n.push(e), n.length >= 12)) break;
             }
             return n;
-        })(b).map((e)=>d(e, s)), D = S.map((e, t)=>i(r({
+        })(b).map((e)=>d(e, s)), P = O.map((e, t)=>i(r({
                 id: `${g}:${t}`,
                 type: 'detail',
-                title: S.length > 1 ? `第${t + 1}集` : v,
+                title: O.length > 1 ? `第${t + 1}集` : v,
                 link: `cg51:${g}:${t}`
             }, j ? {
                 posterPath: j,
@@ -710,7 +720,7 @@ loadDetail = (e)=>t(function*() {
                 mediaType: 'movie',
                 season: 1,
                 episode: t + 1
-            })), P = h(b).filter((e)=>e.id !== g).slice(0, 10).map((e)=>f(e, s));
+            })), N = h(b).filter((e)=>e.id !== g).slice(0, 10).map((e)=>f(e, s));
         return r(i(r({
             id: g,
             type: 'detail',
@@ -722,7 +732,7 @@ loadDetail = (e)=>t(function*() {
             backdropPath: j,
             coverRatio: 1.78
         } : {}), {
-            mediaType: D.length > 1 ? 'tv' : 'movie',
+            mediaType: P.length > 1 ? 'tv' : 'movie',
             description: function(e, t) {
                 let r = e.indexOf('post-content'), i = r >= 0 ? e.slice(r, r + 120000) : '', n = m(i = i.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<a[^>]*tjtagmanager[^>]*>[\s\S]*?<\/a>/g, ' ').replace(/<div[^>]*txt-apps[^>]*>[\s\S]*?<\/div>/g, ' '));
                 for(let e = 0; e < 6; e++){
@@ -733,36 +743,50 @@ loadDetail = (e)=>t(function*() {
                     n = n.slice(t + 1).trim();
                 }
                 n.length > 380 && (n = `${n.slice(0, 380)}…`);
-                let a = [];
-                return n && a.push(n), t.length && a.push(`标签：${t.join(' / ')}`), a.join('\n');
-            }(b, w) || void 0,
-            genreItems: w.slice(0, 8).map((e)=>({
+                let l = [];
+                return n && l.push(n), t.length && l.push(`标签：${t.join(' / ')}`), l.join('\n');
+            }(b, S) || void 0,
+            genreItems: S.slice(0, 8).map((e)=>({
                     id: `tag:${e}`,
                     title: e,
                     link: `tag:${e}`
                 }))
-        }), D.length ? {
-            episodeItems: D
-        } : {}, O.length ? {
-            backdropPaths: O
-        } : {}, P.length ? {
-            relatedItems: P
+        }), P.length ? {
+            episodeItems: P
+        } : {}, D.length ? {
+            backdropPaths: D
+        } : {}, N.length ? {
+            relatedItems: N
         } : {});
     })(), loadResource = (e)=>t(function*() {
-        let { base: t } = u(), r = String((null == e ? void 0 : e.link) || ''), i = String((null == e ? void 0 : e.id) || ''), a = /^cg51:(\d+)(?::(\d+))?$/.exec(r.trim());
-        if (a || (a = /^cg51:(\d+)(?::(\d+))?$/.exec(i.trim())), a || (a = /^(\d+):(\d+)$/.exec(i.trim())), !a) return console.log(`${n} loadResource 非本站 id/link，沉默: ${(r || i).slice(0, 60)}`), [];
-        let l = a[1], c = a[2] ? parseInt(a[2], 10) : 0, o = '';
-        try {
-            o = yield p(`${t}/archives/${l}/`, t);
-        } catch (e) {
-            return console.log(`${n} loadResource ${l} 取详情失败: ${(null == e ? void 0 : e.message) || e}`), [];
+        let { base: t } = u(), r = String((null == e ? void 0 : e.link) || ''), i = String((null == e ? void 0 : e.id) || ''), l = /^cg51:(\d+)(?::(\d+))?$/.exec(r.trim());
+        if (l || (l = /^cg51:(\d+)(?::(\d+))?$/.exec(i.trim())), l || (l = /^(\d+):(\d+)$/.exec(i.trim())), !l) return console.log(`${n} loadResource 非本站 id/link，沉默: ${(r || i).slice(0, 60)}`), [];
+        let a = l[1], c = l[2] ? parseInt(l[2], 10) : 0, o = function(e) {
+            try {
+                let t = String(Widget.storage.get(`play:${e}`) || '');
+                if (!t) return null;
+                let r = JSON.parse(t);
+                if (!r || 'number' != typeof r.t || !Array.isArray(r.urls) || Date.now() - r.t > 300000) return null;
+                return r.urls.filter((e)=>'string' == typeof e && e.includes('.m3u8'));
+            } catch (e) {
+                return null;
+            }
+        }(a);
+        if (!o) {
+            let e = '';
+            try {
+                e = yield p(`${t}/archives/${a}/`, t);
+            } catch (e) {
+                return console.log(`${n} loadResource ${a} 取详情失败: ${(null == e ? void 0 : e.message) || e}`), [];
+            }
+            w(a, o = k(e));
         }
-        let s = k(o), g = s[c] || '';
-        return g ? [
+        let s = o[c] || '';
+        return s ? [
             {
                 name: '默认线路',
                 description: '站方播放器直链（HLS）',
-                url: g
+                url: s
             }
-        ] : (console.log(`${n} loadResource ${l} 第${c + 1}集无播放地址（共 ${s.length} 集）`), []);
+        ] : (console.log(`${n} loadResource ${a} 第${c + 1}集无播放地址（共 ${o.length} 集）`), []);
     })();
