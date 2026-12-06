@@ -1,22 +1,22 @@
-function e(e, t, i, l, r, n, a) {
+function e(e, t, i, l, a, r, n) {
     try {
-        var o = e[n](a), c = o.value;
+        var o = e[r](n), c = o.value;
     } catch (e) {
         i(e);
         return;
     }
-    o.done ? t(c) : Promise.resolve(c).then(l, r);
+    o.done ? t(c) : Promise.resolve(c).then(l, a);
 }
 function t(t) {
     return function() {
         var i = this, l = arguments;
-        return new Promise(function(r, n) {
-            var a = t.apply(i, l);
+        return new Promise(function(a, r) {
+            var n = t.apply(i, l);
             function o(t) {
-                e(a, r, n, o, c, "next", t);
+                e(n, a, r, o, c, "next", t);
             }
             function c(t) {
-                e(a, r, n, o, c, "throw", t);
+                e(n, a, r, o, c, "throw", t);
             }
             o(void 0);
         });
@@ -51,13 +51,129 @@ function l(e, t) {
         Object.defineProperty(e, i, Object.getOwnPropertyDescriptor(t, i));
     }), e;
 }
+let a = [
+    {
+        title: '全部',
+        value: ''
+    },
+    {
+        title: '巨乳',
+        value: 'tKERpy7YMRM'
+    },
+    {
+        title: '人妻・主妇',
+        value: 'ykT5Cm1Yr1M'
+    },
+    {
+        title: '人妻',
+        value: 'WMiVYgQgfSc='
+    },
+    {
+        title: '中出内射',
+        value: '7H9-e-GS9cg='
+    },
+    {
+        title: '中出',
+        value: 'xUaqOgQ24G0'
+    },
+    {
+        title: '美乳巨乳',
+        value: 'aWkce4m8jE0='
+    },
+    {
+        title: '美少女',
+        value: '2DhpHtUEzmg='
+    },
+    {
+        title: '痴女',
+        value: 'D70XdgK6RtI='
+    },
+    {
+        title: '熟女',
+        value: 'E8j_2eZMFt0='
+    },
+    {
+        title: '深喉',
+        value: 'aLMp2kxbWbQ='
+    },
+    {
+        title: '口交',
+        value: 's43rOlD7swA'
+    },
+    {
+        title: '制服诱惑',
+        value: 'v21sgQHD8ic='
+    },
+    {
+        title: '学生',
+        value: '4rqQWwv4S5I='
+    },
+    {
+        title: '颜射',
+        value: 'hmZoNVEjBMI='
+    },
+    {
+        title: '美尻',
+        value: '8zFikCeL0k0'
+    },
+    {
+        title: '淫语',
+        value: 'Jb23i-7y7oI'
+    },
+    {
+        title: '近亲相姦',
+        value: 'qu5ZQaVyQjw'
+    },
+    {
+        title: '颜面骑乘',
+        value: 'RxawfHfka5Q='
+    },
+    {
+        title: '打手枪',
+        value: 'CT0R8Xpldz8'
+    },
+    {
+        title: '主观视角',
+        value: 'ANlxLgEL-7A='
+    },
+    {
+        title: '女教师',
+        value: 'WS7sjXirTLQ='
+    },
+    {
+        title: '角色扮演',
+        value: 'BuyhtOfSwB8='
+    },
+    {
+        title: '多人群炮',
+        value: '2VZ5dXZgyzE='
+    },
+    {
+        title: '无码破坏',
+        value: 'atMF8ETVySE='
+    },
+    {
+        title: 'M男',
+        value: 'R73GH2PlwPw'
+    },
+    {
+        title: 'OL',
+        value: 'kfq5KwKda_I'
+    }
+], r = {
+    name: 'genre',
+    title: '题材',
+    type: 'enumeration',
+    description: '板块页顶部的题材筛选；选了题材看全站该题材片单',
+    enumOptions: a
+};
 WidgetMetadata = {
     id: 'v7777-91short',
     title: '91短视频',
     description: '91short 短视频：最新短视频、国产高清、标签片单与站内搜索，点开即播（HLS 直链）。按 Rex 最新模块规范（0.0.7 内核）编写，可在首页开启沉浸模式观看。站方封面是加密图，需要先把配套的封面解密 Worker 部署到你自己的 Cloudflare Workers，再把 Worker 根地址填进本模块设置的「封面中转地址」，封面才会显示；不填不影响播放。站点线路（cn8 等）失效时，可在设置里把「站点地址」换成站方最新线路。',
     author: 'v7777',
     site: 'https://cn8.91short.com',
-    version: "0.2.8",
+    version: "0.2.9",
     requiredVersion: '0.0.7',
     contentType: 'video',
     iconurl: 'https://icon-2.dd.frcfwb.cn/no/logo.png',
@@ -290,10 +406,11 @@ WidgetMetadata = {
         {
             id: 'film_coded',
             title: 'AV电影·无码',
-            subtitle: '电影区无码分类（首页栏目）',
+            subtitle: '电影区无码分类（首页栏目，页内可按题材筛选）',
             functionName: 'film_coded',
             cacheDuration: 1800,
             params: [
+                r,
                 {
                     name: 'page',
                     title: '页码',
@@ -304,10 +421,11 @@ WidgetMetadata = {
         {
             id: 'film_sub',
             title: 'AV电影·中字',
-            subtitle: '电影区中字分类（首页栏目）',
+            subtitle: '电影区中字分类（首页栏目，页内可按题材筛选）',
             functionName: 'film_sub',
             cacheDuration: 1800,
             params: [
+                r,
                 {
                     name: 'page',
                     title: '页码',
@@ -332,10 +450,11 @@ WidgetMetadata = {
         {
             id: 'film_classic',
             title: 'AV电影·经典三级',
-            subtitle: '电影区经典三级列表（首页栏目）',
+            subtitle: '电影区经典三级列表（首页栏目，页内可按题材筛选）',
             functionName: 'film_classic',
             cacheDuration: 1800,
             params: [
+                r,
                 {
                     name: 'page',
                     title: '页码',
@@ -346,10 +465,11 @@ WidgetMetadata = {
         {
             id: 'film_western',
             title: 'AV电影·欧美性爱',
-            subtitle: '电影区欧美性爱列表（首页栏目）',
+            subtitle: '电影区欧美性爱列表（首页栏目，页内可按题材筛选）',
             functionName: 'film_western',
             cacheDuration: 1800,
             params: [
+                r,
                 {
                     name: 'page',
                     title: '页码',
@@ -429,16 +549,16 @@ WidgetMetadata = {
         ]
     }
 };
-let r = '[91短视频]', n = 'https://cn8.91short.com', a = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
-function o(e) {
+let n = '[91短视频]', o = 'https://cn8.91short.com', c = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
+function s(e) {
     let t = (null != e ? e : '').trim().replace(/\/+$/, '');
-    return t && /^https?:\/\//i.test(t) ? t : n;
+    return t && /^https?:\/\//i.test(t) ? t : o;
 }
-function c(e) {
+function u(e) {
     return (null != e ? e : '').trim().replace(/\/+$/, '');
 }
-function s(e) {
-    let t = o(e.baseUrl), i = c(e.coverRelay);
+function d(e) {
+    let t = s(e.baseUrl), i = u(e.coverRelay);
     try {
         Widget.storage.set('g:base', t), Widget.storage.set('g:relay', i);
     } catch (e) {}
@@ -447,54 +567,54 @@ function s(e) {
         relay: i
     };
 }
-function u() {
-    let e = n, t = '';
+function m() {
+    let e = o, t = '';
     try {
         let i = Widget.storage.get('g:base');
-        'string' == typeof i && i && (e = o(i));
+        'string' == typeof i && i && (e = s(i));
         let l = Widget.storage.get('g:relay');
-        'string' == typeof l && l && (t = c(l));
+        'string' == typeof l && l && (t = u(l));
     } catch (e) {}
     return {
         base: e,
         relay: t
     };
 }
-function d(e, t) {
+function f(e, t) {
     return e ? t ? `${t}/img?u=${encodeURIComponent(e)}` : e : '';
 }
-function m(e, i) {
+function p(e, i) {
     return t(function*() {
         let t = yield Widget.http.get(e, {
             headers: {
-                'User-Agent': a,
+                'User-Agent': c,
                 Referer: `${i}/`,
                 Accept: 'text/html,application/xhtml+xml,*/*'
             }
         }), l = 'number' == typeof (null == t ? void 0 : t.statusCode) ? t.statusCode : 200;
         if (l >= 400) throw Error(`HTTP ${l}: ${e}`);
-        let r = null == t ? void 0 : t.data;
-        return 'string' == typeof r ? r : null == r ? '' : String(r);
+        let a = null == t ? void 0 : t.data;
+        return 'string' == typeof a ? a : null == a ? '' : String(a);
     })();
 }
-function f(e, i = 'short') {
+function g(e, i = 'short') {
     return t(function*() {
-        let t = yield Widget.html.load(e), l = [], r = new Set();
-        return t('.module-item').each((e, n)=>{
-            let a = t(n), o = a.find('film' === i ? 'a[href*="/film/"]' : 'a[href*="/short/"]').first(), c = (o.attr('href') || '').trim(), s = ('film' === i ? /\/film\/([A-Za-z0-9_%=-]+)/ : /\/short\/([A-Za-z0-9_%=-]+)/).exec(c);
+        let t = yield Widget.html.load(e), l = [], a = new Set();
+        return t('.module-item').each((e, r)=>{
+            let n = t(r), o = n.find('film' === i ? 'a[href*="/film/"]' : 'a[href*="/short/"]').first(), c = (o.attr('href') || '').trim(), s = ('film' === i ? /\/film\/([A-Za-z0-9_%=-]+)/ : /\/short\/([A-Za-z0-9_%=-]+)/).exec(c);
             if (!s) return;
             let u = s[1];
             try {
                 u = decodeURIComponent(u);
             } catch (e) {}
-            if (r.has(u)) return;
-            r.add(u);
+            if (a.has(u)) return;
+            a.add(u);
             let d = (o.attr('title') || '').trim();
-            d || (d = (a.find('.module-item-title').first().text() || '').trim()), d || (d = (a.find('img').first().attr('alt') || '').trim());
-            let m = (a.find('img').first().attr('data-cover') || '').trim(), f = [], p = (a.find('.module-item-caption').first().text() || '').replace(/\s+/g, ' ').trim();
+            d || (d = (n.find('.module-item-title').first().text() || '').trim()), d || (d = (n.find('img').first().attr('alt') || '').trim());
+            let m = (n.find('img').first().attr('data-cover') || '').trim(), f = [], p = (n.find('.module-item-caption').first().text() || '').replace(/\s+/g, ' ').trim();
             p && f.push(p);
-            let h = (a.find('.module-item-ru').first().text() || '').replace(/\s+/g, ' ').trim();
-            if (h && h !== p && f.push(h), m) try {
+            let g = (n.find('.module-item-ru').first().text() || '').replace(/\s+/g, ' ').trim();
+            if (g && g !== p && f.push(g), m) try {
                 Widget.storage.set('film' === i ? `fcover:${u}` : `cover:${u}`, m), Widget.storage.set(`kind:${u}`, i);
             } catch (e) {}
             l.push({
@@ -507,32 +627,32 @@ function f(e, i = 'short') {
         }), l;
     })();
 }
-function p(e, t) {
-    let r = d(e.cover, t), n = 'film' === e.kind;
+function h(e, t) {
+    let a = f(e.cover, t), r = 'film' === e.kind;
     return l(i({
         id: e.id,
         type: 'detail',
         title: e.title,
-        link: n ? `film91:${e.id}` : `short91:${e.id}`
-    }, r ? {
-        posterPath: r,
-        coverUrl: r,
-        backdropPath: r,
-        coverRatio: n ? 1.49 : 0.5625
+        link: r ? `film91:${e.id}` : `short91:${e.id}`
+    }, a ? {
+        posterPath: a,
+        coverUrl: a,
+        backdropPath: a,
+        coverRatio: r ? 1.49 : 0.5625
     } : {}), {
         mediaType: 'movie',
         subtitle: e.caption || void 0
     });
 }
-function h(e) {
+function y(e) {
     let t = /<script[^>]*name="cc"[^>]*>\s*(\/m_sns\/[^<\s]+)\s*<\/script>/.exec(e);
     return t || (t = /url\s*=\s*"(\/m_sns\/[^"]+)"/.exec(e)) || (t = /(\/m_sns\/[A-Za-z0-9_/?=&%.-]+)/.exec(e)) ? t[1].trim() : '';
 }
-function g(e) {
+function b(e) {
     let t = parseInt((null != e ? e : '').trim(), 10);
     return Number.isFinite(t) && t > 0 ? t : 1;
 }
-function y(e, t) {
+function _(e, t) {
     return {
         id: 'diag:about',
         type: 'detail',
@@ -542,14 +662,14 @@ function y(e, t) {
         description: t
     };
 }
-function b(e, i, l, r, n, a = 'short') {
+function v(e, i, l, a, r, n = 'short') {
     return t(function*() {
         if (l <= 1) {
-            let t = yield m(r + i, r), l = yield f(t, a), o = h(t);
+            let t = yield p(a + i, a), l = yield g(t, n), o = y(t);
             try {
                 o && Widget.storage.set(`nx:${e}:2`, o);
             } catch (e) {}
-            return l.map((e)=>p(e, n));
+            return l.map((e)=>h(e, r));
         }
         let t = '';
         try {
@@ -558,88 +678,92 @@ function b(e, i, l, r, n, a = 'short') {
             t = '';
         }
         if (!t) {
-            let n = yield m(r + i, r), a = h(n), o = 1;
-            for(; o < l && a;){
+            let r = yield p(a + i, a), n = y(r), o = 1;
+            for(; o < l && n;){
                 o += 1;
                 try {
-                    Widget.storage.set(`nx:${e}:${o}`, a);
+                    Widget.storage.set(`nx:${e}:${o}`, n);
                 } catch (e) {}
                 if (o === l) {
-                    t = a;
+                    t = n;
                     break;
                 }
-                a = h(n = yield m(r + a, r));
+                n = y(r = yield p(a + n, a));
             }
             if (!t) return [];
         }
-        let o = yield m(r + t, r), c = yield f(o, a), s = h(o);
+        let o = yield p(a + t, a), c = yield g(o, n), s = y(o);
         try {
             s && Widget.storage.set(`nx:${e}:${l + 1}`, s);
         } catch (e) {}
-        return c.map((e)=>p(e, n));
+        return c.map((e)=>h(e, r));
     })();
 }
-function _(e, i) {
+function $(e, i) {
     return t(function*() {
         try {
             let t = yield i();
             if (0 === t.length) return [
-                y(`${e}：这次没有取到内容`, '站点没有返回任何条目。可能是线路临时波动，或当前线路域名已变更——到模块设置里把「站点地址」换成站方最新线路后重试。')
+                _(`${e}：这次没有取到内容`, '站点没有返回任何条目。可能是线路临时波动，或当前线路域名已变更——到模块设置里把「站点地址」换成站方最新线路后重试。')
             ];
             return t;
         } catch (t) {
-            return console.log(`${r} ${e} 失败: ${(null == t ? void 0 : t.message) || t}`), [
-                y(`${e}：取数失败（${(null == t ? void 0 : t.message) || '网络错误'}）`, '没能从站点取到这一屏。常见原因：当前线路域名已失效（在模块设置里把「站点地址」换成站方最新线路）、或网络临时波动，稍后重试。')
+            return console.log(`${n} ${e} 失败: ${(null == t ? void 0 : t.message) || t}`), [
+                _(`${e}：取数失败（${(null == t ? void 0 : t.message) || '网络错误'}）`, '没能从站点取到这一屏。常见原因：当前线路域名已失效（在模块设置里把「站点地址」换成站方最新线路）、或网络临时波动，稍后重试。')
             ];
         }
     })();
 }
-function $(e, i, l) {
+function w(e, i, l) {
     return t(function*() {
-        let { base: t, relay: r } = s(e), n = g(e.page), a = `/short/label_related_list/${encodeURIComponent(i)}`;
-        return _(l, ()=>b(`label:${i}`, a, n, t, r));
+        let { base: t, relay: a } = d(e), r = b(e.page), n = `/short/label_related_list/${encodeURIComponent(i)}`;
+        return $(l, ()=>v(`label:${i}`, n, r, t, a));
     })();
 }
-function v(e, i, l, r) {
+function k(e, i, l, r) {
     return t(function*() {
-        let { base: t, relay: n } = s(e), a = g(e.page);
-        return _(r, ()=>b(i, l, a, t, n, 'film'));
+        let { base: t, relay: n } = d(e), o = b(e.page), c = (e.genre || '').trim();
+        if (c && a.some((e)=>e.value === c)) {
+            let e = `/film/label_related_list/${encodeURIComponent(c)}`;
+            return $(r, ()=>v(`flabel:${c}`, e, o, t, n, 'film'));
+        }
+        return $(r, ()=>v(i, l, o, t, n, 'film'));
     })();
 }
 loadLatest = (e)=>t(function*() {
-        let { base: i, relay: l } = s(e), r = g(e.page);
-        return _('最新短视频', ()=>t(function*() {
-                let e = yield b('latest', '/', r, i, l);
-                return 0 === e.length && r <= 1 && (yield t(function*() {
+        let { base: i, relay: l } = d(e), a = b(e.page);
+        return $('最新短视频', ()=>t(function*() {
+                let e = yield v('latest', '/', a, i, l);
+                return 0 === e.length && a <= 1 && (yield t(function*() {
                     try {
                         yield new Promise((e)=>setTimeout(e, 800));
                     } catch (e) {}
-                })(), e = yield b('latest', '/', r, i, l)), e;
+                })(), e = yield v('latest', '/', a, i, l)), e;
             })());
     })(), loadHd = (e)=>t(function*() {
-        let { base: t, relay: i } = s(e), l = g(e.page);
-        return _('国产高清', ()=>b('hd', '/short/home_category_list/hd', l, t, i));
+        let { base: t, relay: i } = d(e), l = b(e.page);
+        return $('国产高清', ()=>v('hd', '/short/home_category_list/hd', l, t, i));
     })(), loadLabelList = (e)=>t(function*() {
-        let { base: i, relay: l } = s(e), r = g(e.page), n = (e.genreId || e.labelId || '').trim();
-        if (!n) return [
-            y('标签片单：从详情页的标签点进来', '这个分区没有独立入口：在任意视频的详情页点标签，就会打开对应标签的片单。首页可用的是「最新短视频」和「国产高清」两个分区。')
+        let { base: i, relay: l } = d(e), a = b(e.page), r = (e.genreId || e.labelId || '').trim();
+        if (!r) return [
+            _('标签片单：从详情页的标签点进来', '这个分区没有独立入口：在任意视频的详情页点标签，就会打开对应标签的片单。首页可用的是「最新短视频」和「国产高清」两个分区。')
         ];
-        let a = `/short/label_related_list/${encodeURIComponent(n)}`;
-        return _('标签片单', ()=>t(function*() {
-                let e = yield b(`label:${n}`, a, r, i, l);
-                return e.length > 0 ? e : b(`flabel:${n}`, `/film/label_related_list/${encodeURIComponent(n)}`, r, i, l, 'film');
+        let n = `/short/label_related_list/${encodeURIComponent(r)}`;
+        return $('标签片单', ()=>t(function*() {
+                let e = yield v(`label:${r}`, n, a, i, l);
+                return e.length > 0 ? e : v(`flabel:${r}`, `/film/label_related_list/${encodeURIComponent(r)}`, a, i, l, 'film');
             })());
     })(), loadKeywordList = (e)=>t(function*() {
-        let { base: i, relay: l } = s(e), r = (e.keyword || '').trim();
-        return r ? _(`关键词 · ${r}`, ()=>t(function*() {
-                let e = yield m(`${i}/search?wd=${encodeURIComponent(r)}`, i);
-                return (yield f(e)).map((e)=>p(e, l));
+        let { base: i, relay: l } = d(e), a = (e.keyword || '').trim();
+        return a ? $(`关键词 · ${a}`, ()=>t(function*() {
+                let e = yield p(`${i}/search?wd=${encodeURIComponent(a)}`, i);
+                return (yield g(e)).map((e)=>h(e, l));
             })()) : [
-            y('关键词片单：没有关键词', '这个分区由首页栏目注入关键词打开；在模块里直接点进来时没有关键词可用。')
+            _('关键词片单：没有关键词', '这个分区由首页栏目注入关键词打开；在模块里直接点进来时没有关键词可用。')
         ];
     })(), loadCarousel = (e)=>t(function*() {
-        let { base: r, relay: n } = s(e);
-        return _('精选轮播', ()=>t(function*() {
+        let { base: a, relay: r } = d(e);
+        return $('精选轮播', ()=>t(function*() {
                 let e = [
                     {
                         name: '最新',
@@ -681,9 +805,9 @@ loadLatest = (e)=>t(function*() {
                         listKey: 'label:-0S1LwkskU4=',
                         firstPath: `/short/label_related_list/${encodeURIComponent('-0S1LwkskU4=')}`
                     }
-                ], a = yield Promise.all(e.map((e)=>t(function*() {
+                ], n = yield Promise.all(e.map((e)=>t(function*() {
                         try {
-                            return (yield b(e.listKey, e.firstPath, 1, r, n)).map((t)=>l(i({}, t), {
+                            return (yield v(e.listKey, e.firstPath, 1, a, r)).map((t)=>l(i({}, t), {
                                     subtitle: e.name,
                                     description: t.title
                                 }));
@@ -693,7 +817,7 @@ loadLatest = (e)=>t(function*() {
                     })())), o = [], c = new Set(), s = 0;
                 for(; o.length < 10;){
                     let e = !1;
-                    for (let t of a){
+                    for (let t of n){
                         if (o.length >= 10) break;
                         let i = t[s];
                         i && (e = !0, c.has(String(i.id)) || (c.add(String(i.id)), o.push(i)));
@@ -708,45 +832,45 @@ loadLatest = (e)=>t(function*() {
     })(), short_hd = (e)=>t(function*() {
         return loadHd(e);
     })(), label_beauty = (e)=>t(function*() {
-        return $(e, 'Ug_pu_kskqY=', '短视频·美女正妹');
+        return w(e, 'Ug_pu_kskqY=', '短视频·美女正妹');
     })(), label_master = (e)=>t(function*() {
-        return $(e, 'otDa4t6lDDQ=', '短视频·91大神');
+        return w(e, 'otDa4t6lDDQ=', '短视频·91大神');
     })(), label_gcav = (e)=>t(function*() {
-        return $(e, '1Bd0Zzp8D_E=', '短视频·国产 AV');
+        return w(e, '1Bd0Zzp8D_E=', '短视频·国产 AV');
     })(), label_event = (e)=>t(function*() {
-        return $(e, '3QW8lOdBcls=', '短视频·门事件');
+        return w(e, '3QW8lOdBcls=', '短视频·门事件');
     })(), label_daxiang = (e)=>t(function*() {
-        return $(e, 'F16wCJ3LmWY=', '短视频·大象传媒');
+        return w(e, 'F16wCJ3LmWY=', '短视频·大象传媒');
     })(), label_variety = (e)=>t(function*() {
-        return $(e, '-0S1LwkskU4=', '短视频·情趣综艺');
+        return w(e, '-0S1LwkskU4=', '短视频·情趣综艺');
     })(), film_new = (e)=>t(function*() {
-        return v(e, 'film:new', '/film', 'AV电影·最新');
+        return k(e, 'film:new', '/film', 'AV电影·最新');
     })(), film_coded = (e)=>t(function*() {
-        return v(e, 'film:coded', '/film/home_category_list/coded', 'AV电影·无码');
+        return k(e, 'film:coded', '/film/home_category_list/coded', 'AV电影·无码');
     })(), film_sub = (e)=>t(function*() {
-        return v(e, 'film:sub', '/film/home_category_list/chinese_subtitle', 'AV电影·中字');
+        return k(e, 'film:sub', '/film/home_category_list/chinese_subtitle', 'AV电影·中字');
     })(), film_anime = (e)=>t(function*() {
-        return v(e, 'film:anime', '/film/home_list/jOSxa-4E27U%3D', 'AV电影·动漫');
+        return k(e, 'film:anime', '/film/home_list/jOSxa-4E27U%3D', 'AV电影·动漫');
     })(), film_classic = (e)=>t(function*() {
-        return v(e, 'film:classic', '/film/home_list/uZg0vDL8P8A%3D', 'AV电影·经典三级');
+        return k(e, 'film:classic', '/film/home_list/uZg0vDL8P8A%3D', 'AV电影·经典三级');
     })(), film_western = (e)=>t(function*() {
-        return v(e, 'film:western', '/film/home_list/LblejiEnM6s%3D', 'AV电影·欧美性爱');
+        return k(e, 'film:western', '/film/home_list/LblejiEnM6s%3D', 'AV电影·欧美性爱');
     })(), film_review = (e)=>t(function*() {
-        return v(e, 'film:review', '/film/home_list/vJq_GzRiesQ%3D', 'AV电影·AV解说');
+        return k(e, 'film:review', '/film/home_list/vJq_GzRiesQ%3D', 'AV电影·AV解说');
     })(), film_actor = (e)=>t(function*() {
-        return v(e, 'film:actor', '/film/home_actor_list', 'AV电影·女优');
+        return k(e, 'film:actor', '/film/home_actor_list', 'AV电影·女优');
     })(), loadFilmLabelList = (e)=>t(function*() {
-        let { base: t, relay: i } = s(e), l = g(e.page), r = (e.genreId || e.labelId || '').trim();
-        if (!r) return [
-            y('电影标签片单：从电影详情页的标签点进来', '这个分区没有独立入口：在任意电影的详情页点标签，就会打开对应标签的片单。')
+        let { base: t, relay: i } = d(e), l = b(e.page), a = (e.genreId || e.labelId || '').trim();
+        if (!a) return [
+            _('电影标签片单：从电影详情页的标签点进来', '这个分区没有独立入口：在任意电影的详情页点标签，就会打开对应标签的片单。')
         ];
-        let n = `/film/label_related_list/${encodeURIComponent(r)}`;
-        return _('电影标签片单', ()=>b(`flabel:${r}`, n, l, t, i, 'film'));
+        let r = `/film/label_related_list/${encodeURIComponent(a)}`;
+        return $('电影标签片单', ()=>v(`flabel:${a}`, r, l, t, i, 'film'));
     })(), search = (e)=>t(function*() {
-        let { base: i, relay: l } = s(e), r = (e.keyword || e.title || e.query || '').trim();
-        return r ? _('搜索', ()=>t(function*() {
-                let e = yield m(`${i}/search?wd=${encodeURIComponent(r)}`, i);
-                return (yield f(e)).map((e)=>p(e, l));
+        let { base: i, relay: l } = d(e), a = (e.keyword || e.title || e.query || '').trim();
+        return a ? $('搜索', ()=>t(function*() {
+                let e = yield p(`${i}/search?wd=${encodeURIComponent(a)}`, i);
+                return (yield g(e)).map((e)=>h(e, l));
             })()) : [];
     })(), loadDetail = (e)=>t(function*() {
         let t = (null != e ? e : '').trim();
@@ -758,24 +882,24 @@ loadLatest = (e)=>t(function*() {
             mediaType: 'movie',
             description: "这是按 Rex 0.0.7 新内核重写的 91short 模块：数据来自站方公开网页，点开视频即可播放（HLS 直链）。\n封面：站方封面是 AES 加密图，必须经你自部署的封面解密 Worker 中转才显示——把 Worker 根地址填进模块设置的「封面中转地址」即可；不填不影响播放。\n线路：当前线路域名失效时，在设置里把「站点地址」换成站方最新线路（如 cn9）。\n标签：在详情页点标签可打开对应标签片单。"
         };
-        let n = /^film91:/.test(t) || /\/film\//.test(t), a = n ? /film91:([A-Za-z0-9_%=-]+)/.exec(t) || /\/film\/([A-Za-z0-9_%=-]+)/.exec(t) : /short91:([A-Za-z0-9_%=-]+)/.exec(t) || /\/short\/([A-Za-z0-9_%=-]+)/.exec(t);
-        if (!a) return [];
-        let o = a[1];
+        let a = /^film91:/.test(t) || /\/film\//.test(t), r = a ? /film91:([A-Za-z0-9_%=-]+)/.exec(t) || /\/film\/([A-Za-z0-9_%=-]+)/.exec(t) : /short91:([A-Za-z0-9_%=-]+)/.exec(t) || /\/short\/([A-Za-z0-9_%=-]+)/.exec(t);
+        if (!r) return [];
+        let o = r[1];
         try {
             o = decodeURIComponent(o);
         } catch (e) {}
-        let c = n ? 'film' : 'short', s = n ? 'film91' : 'short91', h = n ? `fcover:${o}` : `cover:${o}`, g = n ? 1.49 : 0.5625, { base: y, relay: b } = u(), _ = '';
+        let c = a ? 'film' : 'short', s = a ? 'film91' : 'short91', u = a ? `fcover:${o}` : `cover:${o}`, d = a ? 1.49 : 0.5625, { base: y, relay: b } = m(), _ = '';
         try {
-            _ = yield m(`${y}/${c}/${o}`, y);
-        } catch (n) {
-            console.log(`${r} loadDetail ${o} 取页失败: ${(null == n ? void 0 : n.message) || n}`);
+            _ = yield p(`${y}/${c}/${o}`, y);
+        } catch (a) {
+            console.log(`${n} loadDetail ${o} 取页失败: ${(null == a ? void 0 : a.message) || a}`);
             let e = '';
             try {
-                e = String(Widget.storage.get(h) || '');
+                e = String(Widget.storage.get(u) || '');
             } catch (t) {
                 e = '';
             }
-            let t = d(e, b);
+            let t = f(e, b);
             return l(i({
                 id: o,
                 type: 'detail',
@@ -785,114 +909,114 @@ loadLatest = (e)=>t(function*() {
                 posterPath: t,
                 coverUrl: t,
                 backdropPath: t,
-                coverRatio: g
+                coverRatio: d
             } : {}), {
                 mediaType: 'movie',
                 description: '详情页这次没打开，但播放不依赖详情——直接点播放即可。若反复失败，可能是线路域名已变更，去模块设置里换最新「站点地址」。'
             });
         }
-        let $ = yield Widget.html.load(_), v = ($('title').first().text() || '').trim();
-        (v = v.replace(/\s*-\s*91短视频\s*$/, '').replace(/_+$/, '').trim()) || (v = `短视频 ${o}`);
-        let w = [], D = new Set();
-        $('a[href*="label_related_list/"]').each((e, t)=>{
-            let i = ($(t).attr('href') || '').trim(), l = /label_related_list\/([^"?#]+)/.exec(i);
+        let v = yield Widget.html.load(_), $ = (v('title').first().text() || '').trim();
+        ($ = $.replace(/\s*-\s*91短视频\s*$/, '').replace(/_+$/, '').trim()) || ($ = `短视频 ${o}`);
+        let w = [], k = new Set();
+        v('a[href*="label_related_list/"]').each((e, t)=>{
+            let i = (v(t).attr('href') || '').trim(), l = /label_related_list\/([^"?#]+)/.exec(i);
             if (!l) return;
-            let r = l[1];
+            let a = l[1];
             try {
-                r = decodeURIComponent(r);
+                a = decodeURIComponent(a);
             } catch (e) {}
-            if (D.has(r)) return;
-            D.add(r);
-            let n = ($(t).text() || '').replace(/\s+/g, ' ').trim();
-            if (!n) {
+            if (k.has(a)) return;
+            k.add(a);
+            let r = (v(t).text() || '').replace(/\s+/g, ' ').trim();
+            if (!r) {
                 let e = /[?&]title=([^&]+)/.exec(i);
                 if (e) try {
-                    n = decodeURIComponent(e[1]);
+                    r = decodeURIComponent(e[1]);
                 } catch (t) {
-                    n = e[1];
+                    r = e[1];
                 }
             }
-            n && w.push({
-                id: r,
-                title: n
+            r && w.push({
+                id: a,
+                title: r
             });
         });
-        let k = '';
+        let D = '';
         try {
-            k = String(Widget.storage.get(h) || '');
+            D = String(Widget.storage.get(u) || '');
         } catch (e) {
-            k = '';
+            D = '';
         }
-        let A = d(k, b), x = (yield f(_, n ? 'film' : 'short')).filter((e)=>e.id !== o).slice(0, 12).map((e)=>p(e, b)), R = [];
-        return w.length > 0 && R.push(`标签：${w.map((e)=>e.title).join('、')}`), R.push(`来源：${y}/${c}/${o}`), l(i({
+        let R = f(D, b), x = (yield g(_, a ? 'film' : 'short')).filter((e)=>e.id !== o).slice(0, 12).map((e)=>h(e, b)), A = [];
+        return w.length > 0 && A.push(`标签：${w.map((e)=>e.title).join('、')}`), A.push(`来源：${y}/${c}/${o}`), l(i({
             id: o,
             type: 'detail',
-            title: v,
+            title: $,
             link: `${s}:${o}`
-        }, A ? {
-            posterPath: A,
-            coverUrl: A,
-            backdropPath: A,
-            coverRatio: g
+        }, R ? {
+            posterPath: R,
+            coverUrl: R,
+            backdropPath: R,
+            coverRatio: d
         } : {}), {
             mediaType: 'movie',
             genreItems: w.length > 0 ? w : void 0,
             relatedItems: x.length > 0 ? x : void 0,
-            description: R.join('\n')
+            description: A.join('\n')
         });
     })(), loadResource = (e)=>t(function*() {
         var t;
-        let i = u(), l = (null == e ? void 0 : e.baseUrl) ? o(e.baseUrl) : i.base, n = String(null != (t = null == e ? void 0 : e.id) ? t : '').trim(), c = /^film91:/.test(String((null == e ? void 0 : e.link) || ''));
-        if (!n && (null == e ? void 0 : e.link)) {
+        let i = m(), l = (null == e ? void 0 : e.baseUrl) ? s(e.baseUrl) : i.base, a = String(null != (t = null == e ? void 0 : e.id) ? t : '').trim(), r = /^film91:/.test(String((null == e ? void 0 : e.link) || ''));
+        if (!a && (null == e ? void 0 : e.link)) {
             let t = /short91:([A-Za-z0-9_%=-]+)/.exec(String(e.link)) || /\/short\/([A-Za-z0-9_%=-]+)/.exec(String(e.link)) || /film91:([A-Za-z0-9_%=-]+)/.exec(String(e.link)) || /\/film\/([A-Za-z0-9_%=-]+)/.exec(String(e.link));
             if (t) {
-                n = t[1];
+                a = t[1];
                 try {
-                    n = decodeURIComponent(n);
+                    a = decodeURIComponent(a);
                 } catch (e) {}
             }
         }
-        if (n && !c) try {
-            c = 'film' === String(Widget.storage.get(`kind:${n}`) || '');
+        if (a && !r) try {
+            r = 'film' === String(Widget.storage.get(`kind:${a}`) || '');
         } catch (e) {}
-        if (!n) return console.log(`${r} loadResource 无 id`), [];
+        if (!a) return console.log(`${n} loadResource 无 id`), [];
         try {
-            n = decodeURIComponent(n);
+            a = decodeURIComponent(a);
         } catch (e) {}
-        if (!/^[A-Za-z0-9_=-]+$/.test(n) || n.length > 40) return console.log(`${r} loadResource 非本站 id，沉默: ${n.slice(0, 60)}`), [];
-        let s = `${l}/${c ? 'film' : 'short'}/${n}`, d = '', f = !1;
+        if (!/^[A-Za-z0-9_=-]+$/.test(a) || a.length > 40) return console.log(`${n} loadResource 非本站 id，沉默: ${a.slice(0, 60)}`), [];
+        let o = `${l}/${r ? 'film' : 'short'}/${a}`, u = '', d = !1;
         try {
-            let e = yield m(s, l);
-            f = e.includes(n) || e.includes(encodeURIComponent(n));
+            let e = yield p(o, l);
+            d = e.includes(a) || e.includes(encodeURIComponent(a));
             let t = /(?:t2player|player)\.html\?url=([^"'&\s]+)/.exec(e);
             if (t) {
                 let e = t[1];
                 try {
                     e = decodeURIComponent(e);
                 } catch (e) {}
-                /^https?:\/\//i.test(e) && e.includes('.m3u8') && (d = e);
+                /^https?:\/\//i.test(e) && e.includes('.m3u8') && (u = e);
             }
-            if (!d) {
+            if (!u) {
                 let t = /(https?:\/\/[^\s"'<>]+\.m3u8[^\s"'<>]*)/.exec(e);
-                t && (d = t[1]);
+                t && (u = t[1]);
             }
-            d || console.log(`${r} loadResource ${n} 详情页未找到播放地址，走兜底拼法`);
+            u || console.log(`${n} loadResource ${a} 详情页未找到播放地址，走兜底拼法`);
         } catch (e) {
-            console.log(`${r} loadResource ${n} 取详情失败，走兜底拼法: ${(null == e ? void 0 : e.message) || e}`);
+            console.log(`${n} loadResource ${a} 取详情失败，走兜底拼法: ${(null == e ? void 0 : e.message) || e}`);
         }
-        if (d) return [
+        if (u) return [
             {
                 name: '默认线路',
                 description: '站方播放器直链（HLS）',
-                url: d
+                url: u
             }
         ];
-        if (!f) return console.log(`${r} loadResource ${n} 详情页未确认是本站视频，沉默`), [];
-        let p = c ? `https://cc.xn--zoomm.com/ofilm/${n}/index.m3u8` : `https://ehapp2.dd.frcfwb.cn/cshort/${n}.m3u8`;
+        if (!d) return console.log(`${n} loadResource ${a} 详情页未确认是本站视频，沉默`), [];
+        let f = r ? `https://cc.xn--zoomm.com/ofilm/${a}/index.m3u8` : `https://ehapp2.dd.frcfwb.cn/cshort/${a}.m3u8`;
         try {
-            let e = yield Widget.http.get(p, {
+            let e = yield Widget.http.get(f, {
                 headers: {
-                    'User-Agent': a,
+                    'User-Agent': c,
                     Referer: `${l}/`
                 }
             }), t = 'number' == typeof (null == e ? void 0 : e.statusCode) ? e.statusCode : 200, i = 'string' == typeof (null == e ? void 0 : e.data) ? e.data : '';
@@ -900,12 +1024,12 @@ loadLatest = (e)=>t(function*() {
                 {
                     name: '默认线路',
                     description: '固定拼法直链（HLS）',
-                    url: p
+                    url: f
                 }
             ];
-            console.log(`${r} loadResource ${n} 兜底地址验活失败 status=${t}，沉默`);
+            console.log(`${n} loadResource ${a} 兜底地址验活失败 status=${t}，沉默`);
         } catch (e) {
-            console.log(`${r} loadResource ${n} 兜底地址验活异常，沉默: ${(null == e ? void 0 : e.message) || e}`);
+            console.log(`${n} loadResource ${a} 兜底地址验活异常，沉默: ${(null == e ? void 0 : e.message) || e}`);
         }
         return [];
     })();
