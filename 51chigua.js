@@ -57,7 +57,7 @@ WidgetMetadata = {
     description: '51吃瓜：最新发布、每日大赛、网黄合集、热门大瓜、必看大瓜、成人视频、国产视频、探花精选、学生校园、网红黑料、明星爆料等频道，全站分类与全局搜索，多视频帖子自动拆集。按 Rex 最新模块规范（0.0.7 内核）编写。站方封面是加密图：把你为 51吃瓜部署的封面解密 Worker 根地址填进本模块设置的「封面解密代理」，封面与剧照才会显示（与官方模块共用同一个 Worker 即可）；不填不影响播放。线路失效时可在设置里更换「站点地址」。',
     author: 'v7777',
     site: 'https://51cg1.com',
-    version: "0.2.0",
+    version: "0.2.1",
     requiredVersion: '0.0.7',
     contentType: 'video',
     iconurl: 'https://51cg1.com/usr/themes/Mirages/images/logo-1.png',
@@ -110,6 +110,14 @@ WidgetMetadata = {
                         {
                             title: '全部',
                             value: ''
+                        },
+                        {
+                            title: '今日吃瓜',
+                            value: 'wpcz'
+                        },
+                        {
+                            title: 'AI成人短剧',
+                            value: 'cbdj'
                         },
                         {
                             title: '每日大赛',
@@ -271,6 +279,34 @@ WidgetMetadata = {
             title: '最新发布',
             subtitle: '站点首页最新帖子（首页栏目）',
             functionName: 'cg_latest',
+            cacheDuration: 600,
+            params: [
+                {
+                    name: 'page',
+                    title: '页码',
+                    type: 'page'
+                }
+            ]
+        },
+        {
+            id: 'cg_wpcz',
+            title: '今日吃瓜',
+            subtitle: '今日吃瓜（首页栏目）',
+            functionName: 'cg_wpcz',
+            cacheDuration: 600,
+            params: [
+                {
+                    name: 'page',
+                    title: '页码',
+                    type: 'page'
+                }
+            ]
+        },
+        {
+            id: 'cg_cbdj',
+            title: 'AI成人短剧',
+            subtitle: 'AI成人短剧（首页栏目）',
+            functionName: 'cg_cbdj',
             cacheDuration: 600,
             params: [
                 {
@@ -459,6 +495,14 @@ let r = '[51chigua]', n = 'https://51cg1.com', a = new Set([
     '187826',
     '144493'
 ]), c = [
+    [
+        'wpcz',
+        '今日吃瓜'
+    ],
+    [
+        'cbdj',
+        'AI成人短剧'
+    ],
     [
         'mrds',
         '每日大赛'
@@ -706,7 +750,7 @@ function w(e) {
     }
     return t;
 }
-function k(e, t) {
+function _(e, t) {
     if (t.length) try {
         Widget.storage.set(`play:${e}`, JSON.stringify({
             t: Date.now(),
@@ -722,6 +766,10 @@ loadLatest = (e)=>t(function*() {
     })(), loadOverview = (e)=>t(function*() {
         let { base: t, relay: i } = g(e || {}), l = String((null == e ? void 0 : e.category) || '').trim(), n = y(e || {});
         return l ? /^[a-z0-9]+$/.test(l) ? v($(t, l, n), t, i) : (console.log(`${r} loadOverview 未知分类: ${l}`), []) : v(b(t, n), t, i);
+    })(), cg_wpcz = (e)=>t(function*() {
+        return j(e, 'wpcz');
+    })(), cg_cbdj = (e)=>t(function*() {
+        return j(e, 'cbdj');
     })(), cg_mrds = (e)=>t(function*() {
         return j(e, 'mrds');
     })(), cg_whhj = (e)=>t(function*() {
@@ -792,7 +840,7 @@ loadLatest = (e)=>t(function*() {
         let { base: t, relay: i } = g(e || {}), l = String((null == e ? void 0 : e.keyword) || (null == e ? void 0 : e.title) || (null == e ? void 0 : e.query) || '').trim();
         return l ? v(x(t, l, y(e || {})), t, i) : [];
     })();
-let O = [
+let k = [
     '最新地址',
     '永久',
     '海外',
@@ -831,8 +879,8 @@ loadDetail = (e)=>t(function*() {
                 description: '详情页这次没打开，但播放不依赖详情——直接点播放即可。若反复失败，可能是线路域名已变更，去模块设置里换最新「站点地址」。'
             });
         }
-        let b = /<h1 class="post-title[^"]*"[^>]*>([\s\S]*?)<\/h1>/.exec(v) || /itemprop="headline" content="([^"]+)"/.exec(v) || /<title>([^<]+)<\/title>/.exec(v), $ = b ? m(b[1]).replace(/\s*\|\s*51吃瓜网.*$/, '').trim() : `帖子 ${g}`, x = /itemprop="image" content="(https?:\/\/[^"]+)"/.exec(v), j = d(x ? x[1] : y, u), S = (t = v, (n = /data-video_tag_name="([^"]*)"/.exec(t)) ? n[1].split(',').map((e)=>e.trim()).filter((e)=>e && '51吃瓜' !== e && '51吃瓜网' !== e) : []), _ = w(v);
-        k(g, _);
+        let b = /<h1 class="post-title[^"]*"[^>]*>([\s\S]*?)<\/h1>/.exec(v) || /itemprop="headline" content="([^"]+)"/.exec(v) || /<title>([^<]+)<\/title>/.exec(v), $ = b ? m(b[1]).replace(/\s*\|\s*51吃瓜网.*$/, '').trim() : `帖子 ${g}`, x = /itemprop="image" content="(https?:\/\/[^"]+)"/.exec(v), j = d(x ? x[1] : y, u), O = (t = v, (n = /data-video_tag_name="([^"]*)"/.exec(t)) ? n[1].split(',').map((e)=>e.trim()).filter((e)=>e && '51吃瓜' !== e && '51吃瓜网' !== e) : []), S = w(v);
+        _(g, S);
         let D = (function(e) {
             let t, i = e.indexOf('post-content'), l = i >= 0 ? e.slice(i) : e, r = [], n = /(?:x|z)-image-loader-url="(https?:\/\/[^"]+)"/g;
             for(; null !== (t = n.exec(l));){
@@ -840,7 +888,7 @@ loadDetail = (e)=>t(function*() {
                 if (!e.includes('/common/') && (r.includes(e) || r.push(e), r.length >= 12)) break;
             }
             return r;
-        })(v).map((e)=>d(e, u)), P = _.length > 1 ? _.map((e, t)=>l(i({
+        })(v).map((e)=>d(e, u)), P = S.length > 1 ? S.map((e, t)=>l(i({
                 id: `${g}:${t}`,
                 type: 'detail',
                 title: `第${t + 1}集`,
@@ -871,7 +919,7 @@ loadDetail = (e)=>t(function*() {
                 let i = e.indexOf('post-content'), l = i >= 0 ? e.slice(i, i + 120000) : '', r = m(l = l.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<a[^>]*tjtagmanager[^>]*>[\s\S]*?<\/a>/g, ' ').replace(/<div[^>]*txt-apps[^>]*>[\s\S]*?<\/div>/g, ' '));
                 for(let e = 0; e < 6; e++){
                     let e = r.slice(0, 120);
-                    if (!O.some((t)=>e.includes(t))) break;
+                    if (!k.some((t)=>e.includes(t))) break;
                     let t = r.indexOf('。', 40);
                     if (t < 0) break;
                     r = r.slice(t + 1).trim();
@@ -879,8 +927,8 @@ loadDetail = (e)=>t(function*() {
                 r.length > 380 && (r = `${r.slice(0, 380)}…`);
                 let n = [];
                 return r && n.push(r), t.length && n.push(`标签：${t.join(' / ')}`), n.join('\n');
-            }(v, S) || void 0,
-            genreItems: S.slice(0, 8).map((e)=>({
+            }(v, O) || void 0,
+            genreItems: O.slice(0, 8).map((e)=>({
                     id: `tag:${e}`,
                     title: e,
                     link: `tag:${e}`
@@ -913,7 +961,7 @@ loadDetail = (e)=>t(function*() {
             } catch (e) {
                 return console.log(`${r} loadResource ${a} 取详情失败: ${(null == e ? void 0 : e.message) || e}`), [];
             }
-            k(a, o = w(e));
+            _(a, o = w(e));
         }
         let u = o[c] || '';
         return u ? [
