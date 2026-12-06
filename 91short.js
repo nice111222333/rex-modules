@@ -173,7 +173,7 @@ WidgetMetadata = {
     description: '91short 短视频：最新短视频、国产高清、标签片单与站内搜索，点开即播（HLS 直链）。按 Rex 最新模块规范（0.0.7 内核）编写，可在首页开启沉浸模式观看。站方封面是加密图，需要先把配套的封面解密 Worker 部署到你自己的 Cloudflare Workers，再把 Worker 根地址填进本模块设置的「封面中转地址」，封面才会显示；不填不影响播放。站点线路（cn8 等）失效时，可在设置里把「站点地址」换成站方最新线路。',
     author: 'v7777',
     site: 'https://cn8.91short.com',
-    version: "0.2.10",
+    version: "0.2.11",
     requiredVersion: '0.0.7',
     contentType: 'video',
     iconurl: 'https://icon-2.dd.frcfwb.cn/no/logo.png',
@@ -465,11 +465,10 @@ WidgetMetadata = {
         {
             id: 'film_western',
             title: 'AV电影·欧美性爱',
-            subtitle: '电影区欧美性爱列表（首页栏目，页内可按题材筛选）',
+            subtitle: '电影区欧美性爱列表（首页栏目；欧美片只挂欧美分类标签，无题材可分）',
             functionName: 'film_western',
             cacheDuration: 1800,
             params: [
-                a,
                 {
                     name: 'page',
                     title: '页码',
