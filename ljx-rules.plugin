@@ -1,5 +1,5 @@
 #!name = rex分流规则
-#!desc = rex音乐直连9条 + syemby全套8条已移入配置手贴块（插件不再包含） + okemby线路走代理2条（link00/link01） + Spotify走代理3条（本体/CDN/图片） + sextb直连 + assrt字幕直连 + 91三条已移入配置手贴块（插件不再包含） + AVDB全套16条（本体走SG组、DMM封面走JP组、播放源走代理、115直连） + 体育直播（蜘蛛·绿茵）直连6条 + 央视频直连39条 + 51吃瓜代理1条 + 91短剧直连1条 + LTX代理1条（服方限制大陆IP） + YouTube Music走TW组2条（接口与拉流同出口），共83条。安装时提示选择PROXY对应的策略组时，选 Available。
+#!desc = rex音乐直连9条 + syemby全套8条已移入配置手贴块（插件不再包含） + okemby线路走代理2条（link00/link01） + Spotify走代理3条（本体/CDN/图片） + sextb直连 + assrt字幕直连 + 91三条已移入配置手贴块（插件不再包含） + AVDB全套16条（本体走SG组、DMM封面走JP组、播放源走代理、115直连） + 体育直播（蜘蛛·绿茵）直连6条 + 央视频直连39条 + 51吃瓜代理1条 + LTX代理1条（服方限制大陆IP） + YouTube Music走TW组2条（接口与拉流同出口），共82条。安装时提示选择PROXY对应的策略组时，选 Available。
 #!author = bob
 #!system = iOS,iPadOS,tvOS,macOS
 
@@ -117,8 +117,6 @@ IP-CIDR6,fe80::/10,DIRECT,no-resolve
 # 51吃瓜（模块作者建议走代理）
 DOMAIN-SUFFIX,chigua.com,PROXY
 
-# 91短剧（xiaen 91dj1，国内站群，直连；封面走自建 Worker 不受影响。2026-12-13 加）
-DOMAIN-SUFFIX,91crdjai.com,DIRECT
 
 # LTX（服方限制大陆IP，直连403、不封号，走代理即可）
 DOMAIN-SUFFIX,niubi.us.kg,PROXY
