@@ -61,22 +61,6 @@ let n = [
         value: 'tmdb-tv'
     },
     {
-        title: '爱奇艺',
-        value: 'cn-iqiyi'
-    },
-    {
-        title: '腾讯视频',
-        value: 'cn-tencent'
-    },
-    {
-        title: '优酷',
-        value: 'cn-youku'
-    },
-    {
-        title: '芒果TV',
-        value: 'cn-mango'
-    },
-    {
         title: 'Netflix',
         value: '8'
     },
@@ -103,6 +87,14 @@ let n = [
     {
         title: 'Paramount+',
         value: '531'
+    },
+    {
+        title: 'Peacock',
+        value: '386'
+    },
+    {
+        title: 'Crunchyroll',
+        value: '283'
     }
 ];
 WidgetMetadata = {
@@ -111,7 +103,7 @@ WidgetMetadata = {
     description: '按 Noctra 首页结构排的影视榜单：今日趋势轮播、热门推荐、口碑与热播（多平台）、院线与剧集日历、精选合集、每日放送·番剧与动画、地区口碑精选、典藏片库、本周焦点影人、影院流派、播出平台、电影公司。数据来自 TMDB，点开进详情页找播放线。默认走 Rex 内置 TMDB 通道，无需填 Key；通道异常时可在设置里填自己的 TMDB API Key（themoviedb.org 免费申请）直连。',
     author: 'v7777',
     site: 'https://www.themoviedb.org',
-    version: "0.1.0",
+    version: "0.1.1",
     requiredVersion: '0.0.7',
     contentType: 'video',
     iconurl: 'https://www.themoviedb.org/assets/2/v4/logos/v2/blue_square_2-d537fb228cf3ded904ef09b136fe3fec53a82f77a4b3b1d8f6a7a23a5c7a3b4c.svg',
@@ -177,7 +169,7 @@ WidgetMetadata = {
         {
             id: 'loadPlatformRank',
             title: '口碑与热播',
-            subtitle: '按平台看热播（国内平台为华语热播近似）',
+            subtitle: '按全球流媒体平台看热播',
             functionName: 'loadPlatformRank',
             cacheDuration: 3600,
             params: [
@@ -476,7 +468,7 @@ WidgetMetadata = {
         {
             id: 'loadProviders',
             title: '播出平台',
-            subtitle: '按平台看剧集（国内平台为华语热播近似）',
+            subtitle: '按全球流媒体平台看剧集',
             functionName: 'loadProviders',
             cacheDuration: 3600,
             params: [
@@ -662,30 +654,23 @@ function d(e, t, i) {
         link: `https://rexnow.tv/tmdb?id=${e.id}&type=${a}`
     };
 }
-function s(e, t, i = !1) {
+function m(e, t, i = !1) {
     return (e && e.results || []).filter((e)=>e && e.id && (e.title || e.name) && 'person' !== e.media_type).map((e, a)=>d(e, t, i ? a + 1 : void 0));
 }
-function c(e, a, n = !1) {
+function s(e, a, n = !1) {
     return t(function*() {
-        return s((yield u(`discover/${e}`, i({
+        return m((yield u(`discover/${e}`, i({
             sort_by: 'popularity.desc'
         }, a))), e, n);
     })();
 }
-function m(e, i, a, n) {
+function c(e, i, a, n) {
     return t(function*() {
-        return 'tmdb-movie' === e ? c('movie', {
+        return 'tmdb-movie' === e ? s('movie', {
             page: a
-        }, n) : 'tmdb-tv' === e ? c('tv', {
+        }, n) : 'tmdb-tv' === e ? s('tv', {
             page: a
-        }, n) : e.startsWith('cn-') ? function(e, i, a = !1) {
-            return t(function*() {
-                return c(e, {
-                    page: i,
-                    with_original_language: 'zh'
-                }, a);
-            })();
-        }(i, a, n) : c(i, {
+        }, n) : s(i, {
             page: a,
             with_watch_providers: e,
             watch_region: 'US'
@@ -697,41 +682,41 @@ function v(e) {
     return `${e.getFullYear()}-${t}-${i}`;
 }
 loadCarousel = (e)=>t(function*() {
-        return o(e), s((yield u('trending/all/day', {
+        return o(e), m((yield u('trending/all/day', {
             page: p(e)
         }))).filter((e)=>e.backdropPath);
     })(), loadHot = (e)=>t(function*() {
         o(e);
         let t = String(e.kind || 'trending'), i = p(e);
-        return 'movie' === t ? s((yield u('movie/popular', {
+        return 'movie' === t ? m((yield u('movie/popular', {
             page: i,
             region: 'CN'
-        })), 'movie') : 'tv' === t ? s((yield u('tv/popular', {
+        })), 'movie') : 'tv' === t ? m((yield u('tv/popular', {
             page: i
-        })), 'tv') : s((yield u('trending/all/day', {
+        })), 'tv') : m((yield u('trending/all/day', {
             page: i
         })));
     })(), loadPlatformRank = (e)=>t(function*() {
-        return o(e), m(String(e.platform || 'tmdb-movie'), 'movie', p(e), !0);
+        return o(e), c(String(e.platform || 'tmdb-movie'), 'movie', p(e), !0);
     })(), loadCalendar = (e)=>t(function*() {
         o(e);
         let t = String(e.kind || 'now'), i = p(e);
-        if ('upcoming' === t) return s((yield u('movie/upcoming', {
+        if ('upcoming' === t) return m((yield u('movie/upcoming', {
             page: i,
             region: 'CN'
         })), 'movie');
-        if ('today' === t) return s((yield u('tv/airing_today', {
+        if ('today' === t) return m((yield u('tv/airing_today', {
             page: i
         })), 'tv');
         if ('week' === t) {
             let e = new Date(), t = new Date(e.getTime() + 604800000);
-            return c('tv', {
+            return s('tv', {
                 page: i,
                 'first_air_date.gte': v(e),
                 'first_air_date.lte': v(t)
             });
         }
-        return s((yield u('movie/now_playing', {
+        return m((yield u('movie/now_playing', {
             page: i,
             region: 'CN'
         })), 'movie');
@@ -742,26 +727,26 @@ loadCarousel = (e)=>t(function*() {
             sort_by: 'vote_average.desc',
             'vote_count.gte': 1000
         };
-        return 'oscar' === t ? c('movie', a(i({}, l), {
+        return 'oscar' === t ? s('movie', a(i({}, l), {
             'vote_count.gte': 3000,
             'primary_release_date.lte': '2024-12-31'
-        })) : 'classic' === t ? c('movie', a(i({}, l), {
+        })) : 'classic' === t ? s('movie', a(i({}, l), {
             'primary_release_date.lte': '1999-12-31'
-        })) : 'anime' === t ? c('movie', a(i({}, l), {
+        })) : 'anime' === t ? s('movie', a(i({}, l), {
             with_genres: '16',
             'vote_count.gte': 500
-        })) : 'mystery' === t ? c('movie', {
+        })) : 'mystery' === t ? s('movie', {
             page: n,
             with_genres: '9648',
             sort_by: 'popularity.desc'
-        }) : 'healing' === t ? c('movie', {
+        }) : 'healing' === t ? s('movie', {
             page: n,
             with_genres: '10751,35',
             sort_by: 'vote_average.desc',
             'vote_count.gte': 500
-        }) : c('movie', l);
+        }) : s('movie', l);
     })(), loadAnime = (e)=>t(function*() {
-        return o(e), c('movie' === String(e.kind || 'tv') ? 'movie' : 'tv', {
+        return o(e), s('movie' === String(e.kind || 'tv') ? 'movie' : 'tv', {
             page: p(e),
             with_genres: '16'
         });
@@ -772,13 +757,13 @@ loadCarousel = (e)=>t(function*() {
             sort_by: 'vote_average.desc',
             'vote_count.gte': 200
         };
-        return 'en-GB' === t ? c('tv', a(i({}, n), {
+        return 'en-GB' === t ? s('tv', a(i({}, n), {
             with_original_language: 'en',
             with_origin_country: 'GB'
-        })) : 'en-US' === t ? c('tv', a(i({}, n), {
+        })) : 'en-US' === t ? s('tv', a(i({}, n), {
             with_original_language: 'en',
             with_origin_country: 'US'
-        })) : c('tv', a(i({}, n), {
+        })) : s('tv', a(i({}, n), {
             with_original_language: t
         }));
     })(), loadClassics = (e)=>t(function*() {
@@ -788,7 +773,7 @@ loadCarousel = (e)=>t(function*() {
             sort_by: 'vote_average.desc',
             'vote_count.gte': 2000
         };
-        return 'all' !== t && (i['primary_release_date.gte'] = `${t}-01-01`, i['primary_release_date.lte'] = `${parseInt(t, 10) + 9}-12-31`), c('movie', i);
+        return 'all' !== t && (i['primary_release_date.gte'] = `${t}-01-01`, i['primary_release_date.lte'] = `${parseInt(t, 10) + 9}-12-31`), s('movie', i);
     })(), loadPeople = (e)=>t(function*() {
         o(e);
         let t = yield u('trending/person/week', {
@@ -807,21 +792,21 @@ loadCarousel = (e)=>t(function*() {
                 link: `noctra-person:${e.id}`
             }));
     })(), loadGenres = (e)=>t(function*() {
-        return o(e), c('movie', {
+        return o(e), s('movie', {
             page: p(e),
             with_genres: String(e.genre || '28')
         });
     })(), loadProviders = (e)=>t(function*() {
-        return o(e), m(String(e.platform || '8'), 'tv', p(e), !1);
+        return o(e), c(String(e.platform || '8'), 'tv', p(e), !1);
     })(), loadCompanies = (e)=>t(function*() {
-        return o(e), c('movie', {
+        return o(e), s('movie', {
             page: p(e),
             with_companies: String(e.company || '174')
         });
     })(), loadGenreList = (e)=>t(function*() {
         o(e);
         let t = String(e.genreId || '').trim();
-        return /^\d+$/.test(t) ? c('movie', {
+        return /^\d+$/.test(t) ? s('movie', {
             page: p(e),
             with_genres: t
         }) : [];
@@ -834,7 +819,7 @@ loadCarousel = (e)=>t(function*() {
     })(), search = (e)=>t(function*() {
         o(e);
         let t = String(e.keyword || '').trim();
-        return t ? s((yield u('search/multi', {
+        return t ? m((yield u('search/multi', {
             query: t,
             page: 1,
             include_adult: !1
