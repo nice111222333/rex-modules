@@ -1,5 +1,5 @@
 #!name = rex分流规则
-#!desc = rex音乐直连9条 + syemby全套8条已移入配置手贴块（插件不再包含） + okemby线路走代理2条（link00/link01） + Spotify走代理3条（本体/CDN/图片） + sextb直连 + assrt字幕直连 + 91三条已移入配置手贴块（插件不再包含） + AVDB全套16条（本体走SG组、DMM封面走JP组、播放源走代理、115直连） + 体育直播（蜘蛛·绿茵）直连6条 + 央视频直连39条 + 51吃瓜代理1条 + LTX代理1条（服方限制大陆IP） + YouTube Music走TW组2条（接口与拉流同出口），共82条。安装时提示选择PROXY对应的策略组时，选 Available。
+#!desc = rex音乐直连9条 + syemby全套8条已移入配置手贴块（插件不再包含） + okemby线路走代理2条（link00/link01） + Spotify走SG组3条（本体/CDN/图片） + sextb直连 + assrt字幕直连 + 91三条已移入配置手贴块（插件不再包含） + AVDB全套16条（本体走SG组、DMM封面走JP组、播放源走代理、115直连） + 体育直播（蜘蛛·绿茵）直连6条 + 央视频直连39条 + 51吃瓜代理1条 + LTX代理1条（服方限制大陆IP） + YouTube Music走TW组2条（接口与拉流同出口），共82条。安装时提示选择PROXY对应的策略组时，选 Available。
 #!author = bob
 #!system = iOS,iPadOS,tvOS,macOS
 
@@ -26,10 +26,10 @@ DOMAIN,litter.catbox.moe,DIRECT
 DOMAIN,link00.okemby.org,PROXY
 DOMAIN,link01.okemby.org,PROXY
 
-# Spotify（走代理PROXY=Available：他的账号地区已改为日本、主力出口也是日本，两边一致即可，不必钉JP组；本体、流媒体CDN、图片CDN同出口）
-DOMAIN-SUFFIX,spotify.com,PROXY
-DOMAIN-SUFFIX,spotifycdn.com,PROXY
-DOMAIN-SUFFIX,scdn.co,PROXY
+# Spotify（走SG组：2026-12-20 他要求改新加坡出口；账号地区须同步改新加坡，否则歌曲灰色；本体、流媒体CDN、图片CDN同出口。注意插件写组名可能被安装映射，手贴块同名三行SG才是保底）
+DOMAIN-SUFFIX,spotify.com,SG
+DOMAIN-SUFFIX,spotifycdn.com,SG
+DOMAIN-SUFFIX,scdn.co,SG
 
 # sextb直连（代理出口会被Cloudflare人机验证拦截，模块会吃403）
 DOMAIN-SUFFIX,sextb.net,DIRECT
