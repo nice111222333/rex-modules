@@ -57,7 +57,7 @@ WidgetMetadata = {
     description: '在 Rex 里看 X：关注的人最新发布的视频、点进关注的人看他全部视频、我点赞过的视频。需要在设置里填自己的 X Cookie（Mac Chrome 登录 x.com，Network 里复制整行 Cookie，需含 auth_token、ct0、twid），只存在设备本地。',
     author: 'v7777',
     site: 'https://x.com',
-    version: "0.3.8",
+    version: "0.3.9",
     requiredVersion: '0.0.7',
     contentType: 'video',
     iconurl: 'https://abs.twimg.com/favicons/twitter.3.ico',
@@ -177,6 +177,7 @@ WidgetMetadata = {
         },
         {
             id: 'loadPersonWorks',
+            type: 'person',
             title: '她的全部视频',
             subtitle: '点博主头像进入',
             functionName: 'loadPersonWorks',
@@ -862,9 +863,9 @@ loadLatest = (e)=>t(function*() {
                 g.push({
                     fans: (null == (y = t.legacy) ? void 0 : y.followers_count) || 0,
                     item: n({
-                        id: 'user:' + o,
-                        type: 'url',
-                        mediaType: 'albumList',
+                        id: o,
+                        type: 'person',
+                        mediaType: 'person',
                         avatar: l || void 0,
                         title: r,
                         link: 'user:' + o,
@@ -908,9 +909,9 @@ loadLatest = (e)=>t(function*() {
             return console.log(r + ' 女菩萨 page' + t + ' 共' + e.length + ' 本页' + o.length), o.map((e)=>{
                 let t, o, r = (t = String(e.avatar_url || ''), (o = /key=([^&]+)/.exec(t)) ? "https://img.boomboom.nyc.mn/" + decodeURIComponent(o[1]) : t.startsWith('http') ? t : ''), i = e.followers_count ? e.followers_count >= 10000 ? (e.followers_count / 10000).toFixed(1) + '万粉丝' : e.followers_count + '粉丝' : '';
                 return n({
-                    id: 'user:' + e.id,
-                    type: 'url',
-                    mediaType: 'albumList',
+                    id: String(e.id),
+                    type: 'person',
+                    mediaType: 'person',
                     avatar: r || void 0,
                     title: e.name || e.screen_name,
                     link: 'user:' + e.id,
@@ -990,36 +991,38 @@ loadLatest = (e)=>t(function*() {
             return console.log(r + ' loadCarousel 失败: ' + ((null == e ? void 0 : e.message) || e)), [];
         }
     })(), loadPersonWorks = (e)=>t(function*() {
-        let t = _(e || {}), n = String((null == e ? void 0 : e.peopleId) || '').replace(/^user:/, '').trim();
-        if (!/^\d+$/.test(n) || !h(t)) return console.log(r + ' loadPersonWorks 无效 peopleId: ' + n), [];
-        let o = g(e), i = new Set(), l = [], a = (e)=>{
-            for (let t of e)i.has(String(t.id)) || (i.add(String(t.id)), l.push(t));
+        let t = _(e || {}), i = String((null == e ? void 0 : e.peopleId) || '').replace(/^user:/, '').trim();
+        if (!/^\d+$/.test(i) || !h(t)) return console.log(r + ' loadPersonWorks 无效 peopleId: ' + i), [];
+        let l = g(e), a = new Set(), s = [], d = (e)=>{
+            for (let t of e)a.has(String(t.id)) || (a.add(String(t.id)), s.push(t));
         };
         try {
-            a((yield f('UserVideoTimeline', {
-                userId: n,
+            d((yield f('UserVideoTimeline', {
+                userId: i,
                 count: 40,
                 includePromotedContent: !1,
                 withClientEventToken: !1,
                 withBirdwatchNotes: !1,
                 withVoice: !0
-            }, t, 'user:' + n, o)));
+            }, t, 'user:' + i, l)));
         } catch (e) {
             console.log(r + ' loadPersonWorks 失败: ' + ((null == e ? void 0 : e.message) || e));
         }
-        if (1 === o && l.length < 10) try {
-            a((yield f('UserMedia', {
-                userId: n,
+        if (1 === l && s.length < 10) try {
+            d((yield f('UserMedia', {
+                userId: i,
                 count: 40,
                 includePromotedContent: !1,
                 withClientEventToken: !1,
                 withBirdwatchNotes: !1,
                 withVoice: !0
-            }, t, 'usermedia:' + n, 1)));
+            }, t, 'usermedia:' + i, 1)));
         } catch (e) {
             console.log(r + ' loadPersonWorks UserMedia 失败: ' + ((null == e ? void 0 : e.message) || e));
         }
-        return console.log(r + ' loadPersonWorks ' + n + ' page' + o + ' 视频' + l.length), l;
+        return console.log(r + ' loadPersonWorks ' + i + ' page' + l + ' 视频' + s.length), s.map((e)=>o(n({}, e), {
+                coverRatio: 0.667
+            }));
     })(), loadDetail = (e)=>t(function*() {
         let t = String(e || '').trim(), i = /^user:(\d+)$/.exec(t);
         if (i) {
