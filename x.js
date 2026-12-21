@@ -57,7 +57,7 @@ WidgetMetadata = {
     description: '在 Rex 里看 X：关注的人最新发布的视频、点进关注的人看他全部视频、我点赞过的视频。需要在设置里填自己的 X Cookie（Mac Chrome 登录 x.com，Network 里复制整行 Cookie，需含 auth_token、ct0、twid），只存在设备本地。',
     author: 'v7777',
     site: 'https://x.com',
-    version: "0.6.7",
+    version: "0.6.8",
     requiredVersion: '0.0.7',
     contentType: 'video',
     iconurl: 'https://abs.twimg.com/favicons/twitter.3.ico',
@@ -740,7 +740,7 @@ function f(e) {
     ].filter(Boolean);
     return o(n({
         id: e.tweetId,
-        type: 'detail',
+        type: 'url',
         title: e.title,
         link: 'x:' + e.tweetId
     }, e.cover ? {
@@ -1211,7 +1211,7 @@ loadLatest = (e)=>t(function*() {
         let a = I(l[1]) || (yield A(l[1]));
         if (!a) return {
             id: l[1],
-            type: 'detail',
+            type: 'url',
             title: 'X 帖子 ' + l[1],
             link: t,
             mediaType: 'movie',
@@ -1219,7 +1219,7 @@ loadLatest = (e)=>t(function*() {
         };
         let _ = a.urls.length > 1 ? a.urls.map((e, t)=>o(n({
                 id: a.tweetId + ':' + t,
-                type: 'detail',
+                type: 'url',
                 title: '视频 ' + (t + 1),
                 link: 'x:' + a.tweetId + ':' + t
             }, a.cover ? {
@@ -1234,7 +1234,7 @@ loadLatest = (e)=>t(function*() {
             })) : [];
         return n(o(n({
             id: a.tweetId,
-            type: 'detail',
+            type: 'url',
             title: a.title,
             link: 'x:' + a.tweetId
         }, a.cover ? {
