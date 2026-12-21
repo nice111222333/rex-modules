@@ -57,7 +57,7 @@ WidgetMetadata = {
     description: '在 Rex 里看 X：关注的人最新发布的视频、点进关注的人看他全部视频、我点赞过的视频。需要在设置里填自己的 X Cookie（Mac Chrome 登录 x.com，Network 里复制整行 Cookie，需含 auth_token、ct0、twid），只存在设备本地。',
     author: 'v7777',
     site: 'https://x.com',
-    version: "0.5.5",
+    version: "0.5.6",
     requiredVersion: '0.0.7',
     contentType: 'video',
     iconurl: 'https://abs.twimg.com/favicons/twitter.3.ico',
@@ -935,18 +935,18 @@ loadLatest = (e)=>t(function*() {
         };
         i && (l.cursor = i);
         try {
-            let e = yield p('Following', l, t), { entries: i, cursor: _ } = b(null == e ? void 0 : e.data);
-            y('following', o, _);
-            let v = [], f = new Set();
-            for (let e of i){
+            let i = yield p('Following', l, t), { entries: _, cursor: v } = b(null == i ? void 0 : i.data);
+            y('following', o, v);
+            let f = [], h = new Set();
+            for (let e of _){
                 var a, s, d, c, u, g, m;
                 let t = w(e);
                 if (!t) continue;
                 let o = String(t.rest_id || '');
-                if (!o || f.has(o)) continue;
-                f.add(o);
+                if (!o || h.has(o)) continue;
+                h.add(o);
                 let r = (null == (a = t.core) ? void 0 : a.name) || (null == (s = t.legacy) ? void 0 : s.name) || o, i = (null == (d = t.core) ? void 0 : d.screen_name) || (null == (c = t.legacy) ? void 0 : c.screen_name) || '', l = String((null == (u = t.avatar) ? void 0 : u.image_url) || (null == (g = t.legacy) ? void 0 : g.profile_image_url_https) || '').replace('_normal.', '_400x400.');
-                v.push({
+                f.push({
                     fans: (null == (m = t.legacy) ? void 0 : m.followers_count) || 0,
                     item: n({
                         id: o,
@@ -962,9 +962,9 @@ loadLatest = (e)=>t(function*() {
                     } : {})
                 });
             }
-            v.sort((e, t)=>t.fans - e.fans);
-            let h = v.map((e)=>e.item);
-            return console.log(r + ' Following page' + o + ' users=' + h.length), h;
+            f.sort((e, t)=>t.fans - e.fans);
+            let k = Number((null == e ? void 0 : e.offset) || 0) || 0, I = f.slice(k).map((e)=>e.item);
+            return console.log(r + ' Following page' + o + ' users=' + I.length), I;
         } catch (e) {
             return console.log(r + ' loadFollowing 失败: ' + ((null == e ? void 0 : e.message) || e)), [];
         }
@@ -994,8 +994,8 @@ loadLatest = (e)=>t(function*() {
         _(e || {});
         let t = f(e);
         try {
-            let e = yield S(), o = e.slice((t - 1) * 300, 300 * t);
-            return console.log(r + ' 女菩萨 page' + t + ' 共' + e.length + ' 本页' + o.length), o.map((e)=>{
+            let o = yield S(), i = Number((null == e ? void 0 : e.offset) || 0) || 0, l = o.slice(i + (t - 1) * 300, i + 300 * t);
+            return console.log(r + ' 女菩萨 page' + t + ' 共' + o.length + ' 本页' + l.length), l.map((e)=>{
                 let t, o, r = (t = String(e.avatar_url || ''), (o = /key=([^&]+)/.exec(t)) ? "https://img.boomboom.nyc.mn/" + decodeURIComponent(o[1]) : t.startsWith('http') ? t : ''), i = e.followers_count ? e.followers_count >= 10000 ? (e.followers_count / 10000).toFixed(1) + '万粉丝' : e.followers_count + '粉丝' : '';
                 return n({
                     id: String(e.id),
