@@ -57,7 +57,7 @@ WidgetMetadata = {
     description: '在 Rex 里看 X：关注的人最新发布的视频、点进关注的人看他全部视频、我点赞过的视频。需要在设置里填自己的 X Cookie（Mac Chrome 登录 x.com，Network 里复制整行 Cookie，需含 auth_token、ct0、twid），只存在设备本地。',
     author: 'v7777',
     site: 'https://x.com',
-    version: "0.5.0",
+    version: "0.5.1",
     requiredVersion: '0.0.7',
     contentType: 'video',
     iconurl: 'https://abs.twimg.com/favicons/twitter.3.ico',
@@ -102,6 +102,7 @@ WidgetMetadata = {
         },
         {
             id: 'loadFollowing',
+            type: 'person',
             title: '关注的人',
             subtitle: '点进某个人看她的全部视频',
             functionName: 'loadFollowing',
@@ -144,6 +145,7 @@ WidgetMetadata = {
         },
         {
             id: 'loadNvpusa',
+            type: 'person',
             title: '女菩萨·X博主精选画廊',
             subtitle: '画廊蓝标认证博主，点进看她的全部视频',
             functionName: 'loadNvpusa',
@@ -172,8 +174,25 @@ WidgetMetadata = {
                 {
                     name: 'section',
                     title: '分区',
-                    type: 'input',
-                    value: ''
+                    type: 'enumeration',
+                    enumOptions: [
+                        {
+                            title: '资料',
+                            value: 'profile'
+                        },
+                        {
+                            title: '专辑',
+                            value: 'albums'
+                        },
+                        {
+                            title: '歌曲',
+                            value: 'songs'
+                        },
+                        {
+                            title: '歌手',
+                            value: 'artists'
+                        }
+                    ]
                 },
                 {
                     name: 'page',
@@ -199,8 +218,25 @@ WidgetMetadata = {
                 {
                     name: 'section',
                     title: '分区',
-                    type: 'input',
-                    value: ''
+                    type: 'enumeration',
+                    enumOptions: [
+                        {
+                            title: '资料',
+                            value: 'profile'
+                        },
+                        {
+                            title: '专辑',
+                            value: 'albums'
+                        },
+                        {
+                            title: '歌曲',
+                            value: 'songs'
+                        },
+                        {
+                            title: '歌手',
+                            value: 'artists'
+                        }
+                    ]
                 },
                 {
                     name: 'page',
@@ -1051,7 +1087,15 @@ loadLatest = (e)=>t(function*() {
         let t = _(e || {}), i = String((null == e ? void 0 : e.peopleId) || '').replace(/^user:/, '').trim();
         if (!/^\d+$/.test(i) || !x(t)) return console.log(r + ' loadPersonWorks 无效 peopleId: ' + i), [];
         let l = f(e);
-        console.log(r + ' loadPersonWorks peopleId=' + i + ' section=' + String((null == e ? void 0 : e.section) || ''));
+        if (console.log(r + ' loadPersonWorks peopleId=' + i + ' section=' + String((null == e ? void 0 : e.section) || '')), (null == e ? void 0 : e.section) === 'artists') return [];
+        if ((null == e ? void 0 : e.section) === 'profile') return [
+            {
+                id: i,
+                type: 'person',
+                mediaType: 'person',
+                title: '她的全部视频'
+            }
+        ];
         let a = new Set(), s = [], d = (e)=>{
             for (let t of e)a.has(String(t.id)) || (a.add(String(t.id)), s.push(t));
         };
