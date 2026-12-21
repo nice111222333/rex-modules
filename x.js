@@ -57,7 +57,7 @@ WidgetMetadata = {
     description: '在 Rex 里看 X：关注的人最新发布的视频、点进关注的人看他全部视频、我点赞过的视频。需要在设置里填自己的 X Cookie（Mac Chrome 登录 x.com，Network 里复制整行 Cookie，需含 auth_token、ct0、twid），只存在设备本地。',
     author: 'v7777',
     site: 'https://x.com',
-    version: "0.6.9",
+    version: "0.7.0",
     requiredVersion: '0.0.7',
     contentType: 'video',
     iconurl: 'https://abs.twimg.com/favicons/twitter.3.ico',
@@ -1082,36 +1082,42 @@ loadLatest = (e)=>t(function*() {
     })(), loadCarousel = (e)=>t(function*() {
         let t = _(e || {});
         if (!x(t)) return [];
-        let n = c('x:cache:carousel2', 1800000);
+        let n = c('x:cache:carousel3', 1800000);
         if (n && n.length) return n;
         if (d()) return n || [];
         try {
-            let e = (yield I(t)).slice(0, 20).map((e)=>({
+            let e = [];
+            try {
+                let t = JSON.parse(String(Widget.storage.get('x:followingRows2') || 'null'));
+                t && Array.isArray(t.items) && (e = t.items.map((e)=>String(e.id)));
+            } catch (e) {}
+            e.length || (e = yield I(t));
+            let n = e.slice(0, 20).map((e)=>({
                     id: e,
                     screen_name: e
-                })), n = [];
-            for (let o of e)try {
-                let e = yield p('UserVideoTimeline', {
-                    userId: String(o.id),
+                })), o = [];
+            for (let e of n)try {
+                let n = yield p('UserVideoTimeline', {
+                    userId: String(e.id),
                     count: 5,
                     includePromotedContent: !1,
                     withClientEventToken: !1,
                     withBirdwatchNotes: !1,
                     withVoice: !0
-                }, t), { entries: r } = b(null == e ? void 0 : e.data);
+                }, t), { entries: r } = b(null == n ? void 0 : n.data);
                 for (let e of r){
                     let t = g(e);
                     if (!t) continue;
-                    let o = m(t);
-                    o && o.tweetId && n.push(o);
+                    let n = m(t);
+                    n && n.tweetId && o.push(n);
                 }
-            } catch (e) {
-                if (console.log(r + ' 轮播 ' + o.screen_name + ' 失败: ' + ((null == e ? void 0 : e.message) || e)), String((null == e ? void 0 : e.message) || '').includes('429')) break;
+            } catch (t) {
+                if (console.log(r + ' 轮播 ' + e.screen_name + ' 失败: ' + ((null == t ? void 0 : t.message) || t)), String((null == t ? void 0 : t.message) || '').includes('429')) break;
             }
-            let o = new Set(), i = n.filter((e)=>!o.has(e.tweetId) && o.add(e.tweetId));
-            i.sort((e, t)=>t.heat - e.heat), console.log(r + ' 轮播 博主' + e.length + ' 视频' + i.length + ' 取前8');
-            let l = i.slice(0, 8).map(f);
-            return l.length && u('x:cache:carousel2', l), l;
+            let i = new Set(), l = o.filter((e)=>!i.has(e.tweetId) && i.add(e.tweetId));
+            l.sort((e, t)=>t.heat - e.heat), console.log(r + ' 轮播 博主' + n.length + ' 视频' + l.length + ' 取前8');
+            let a = l.slice(0, 8).map(f);
+            return a.length && u('x:cache:carousel3', a), a;
         } catch (e) {
             return console.log(r + ' loadCarousel 失败: ' + ((null == e ? void 0 : e.message) || e)), [];
         }
