@@ -57,7 +57,7 @@ WidgetMetadata = {
     description: '在 Rex 里看 X：关注的人最新发布的视频、点进关注的人看他全部视频、我点赞过的视频。需要在设置里填自己的 X Cookie（Mac Chrome 登录 x.com，Network 里复制整行 Cookie，需含 auth_token、ct0、twid），只存在设备本地。',
     author: 'v7777',
     site: 'https://x.com',
-    version: "0.7.3",
+    version: "0.7.4",
     requiredVersion: '0.0.7',
     contentType: 'video',
     iconurl: 'https://abs.twimg.com/favicons/twitter.3.ico',
@@ -1082,9 +1082,8 @@ loadLatest = (e)=>t(function*() {
     })(), loadCarousel = (e)=>t(function*() {
         let t = _(e || {});
         if (!x(t)) return [];
-        let n = c('x:cache:carousel3', 1800000);
+        let n = c('x:cache:carousel4', 1800000);
         if (n && n.length) return n;
-        if (d()) return n || [];
         try {
             let e = [];
             try {
@@ -1092,7 +1091,7 @@ loadLatest = (e)=>t(function*() {
                 t && Array.isArray(t.items) && (e = t.items.map((e)=>String(e.id)));
             } catch (e) {}
             Array.isArray(e) && e.length || (e = Array.from((yield I(t))));
-            let n = e.slice(0, 20).map((e)=>({
+            let n = e.slice(0, 8).map((e)=>({
                     id: e,
                     screen_name: e
                 })), o = [];
@@ -1117,7 +1116,7 @@ loadLatest = (e)=>t(function*() {
             let i = new Set(), l = o.filter((e)=>!i.has(e.tweetId) && i.add(e.tweetId));
             l.sort((e, t)=>t.heat - e.heat), console.log(r + ' 轮播 博主' + n.length + ' 视频' + l.length + ' 取前8');
             let a = l.slice(0, 8).map(f);
-            return a.length && u('x:cache:carousel3', a), a;
+            return a.length && u('x:cache:carousel4', a), a;
         } catch (e) {
             return console.log(r + ' loadCarousel 失败: ' + ((null == e ? void 0 : e.message) || e)), [];
         }
