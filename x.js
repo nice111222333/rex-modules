@@ -57,7 +57,7 @@ WidgetMetadata = {
     description: '在 Rex 里看 X：关注的人最新发布的视频、点进关注的人看他全部视频、我点赞过的视频。需要在设置里填自己的 X Cookie（Mac Chrome 登录 x.com，Network 里复制整行 Cookie，需含 auth_token、ct0、twid），只存在设备本地。',
     author: 'v7777',
     site: 'https://x.com',
-    version: "0.3.2",
+    version: "0.3.3",
     requiredVersion: '0.0.7',
     contentType: 'video',
     iconurl: 'https://abs.twimg.com/favicons/twitter.3.ico',
@@ -834,14 +834,14 @@ loadLatest = (e)=>t(function*() {
                     e = String(Widget.storage.get('x:cookie') || '');
                 } catch (e) {}
                 return _(e);
-            }(), o = [];
+            }(), t = [];
             if (v(e)) {
-                let t = new Set(), n = (e)=>{
-                    for (let n of e)t.has(String(n.id)) || (t.add(String(n.id)), o.push(n));
+                let n = new Set(), o = (e)=>{
+                    for (let o of e)n.has(String(o.id)) || (n.add(String(o.id)), t.push(o));
                 };
                 try {
                     for(let t = 1; t <= 4; t++){
-                        let o = yield g('UserVideoTimeline', {
+                        let n = yield g('UserVideoTimeline', {
                             userId: r[1],
                             count: 40,
                             includePromotedContent: !1,
@@ -849,14 +849,14 @@ loadLatest = (e)=>t(function*() {
                             withBirdwatchNotes: !1,
                             withVoice: !0
                         }, e, 'user:' + r[1], t);
-                        if (n(o), !o.length) break;
+                        if (o(n), !n.length) break;
                     }
                 } catch (e) {
                     console.log(i + ' loadDetail user UserVideoTimeline 失败: ' + ((null == e ? void 0 : e.message) || e));
                 }
-                if (o.length < 10) try {
+                if (t.length < 10) try {
                     for(let t = 1; t <= 3; t++){
-                        let o = yield g('UserMedia', {
+                        let n = yield g('UserMedia', {
                             userId: r[1],
                             count: 40,
                             includePromotedContent: !1,
@@ -864,22 +864,13 @@ loadLatest = (e)=>t(function*() {
                             withBirdwatchNotes: !1,
                             withVoice: !0
                         }, e, 'usermedia:' + r[1], t);
-                        if (n(o), !o.length) break;
+                        if (o(n), !n.length) break;
                     }
                 } catch (e) {
                     console.log(i + ' loadDetail user UserMedia 失败: ' + ((null == e ? void 0 : e.message) || e));
                 }
             }
-            return console.log(i + ' 博主 ' + r[1] + ' 视频共 ' + o.length), n({
-                id: 'user:' + r[1],
-                type: 'detail',
-                title: '她的全部视频',
-                link: t,
-                mediaType: 'movie',
-                description: o.length ? '共 ' + o.length + ' 条，点海报进视频详情播放' : '没拉到视频，可能是 Cookie 失效、账号受限或她暂无视频'
-            }, o.length ? {
-                relatedItems: o
-            } : {});
+            return console.log(i + ' 博主 ' + r[1] + ' 视频共 ' + t.length), t;
         }
         let l = /^x:(\d+)$/.exec(t);
         if (!l) return console.log(i + ' loadDetail 非本站 link，沉默: ' + t.slice(0, 60)), [];
