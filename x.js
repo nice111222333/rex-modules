@@ -57,7 +57,7 @@ WidgetMetadata = {
     description: '在 Rex 里看 X：关注的人最新发布的视频、点进关注的人看他全部视频、我点赞过的视频。需要在设置里填自己的 X Cookie（Mac Chrome 登录 x.com，Network 里复制整行 Cookie，需含 auth_token、ct0、twid），只存在设备本地。',
     author: 'v7777',
     site: 'https://x.com',
-    version: "0.4.8",
+    version: "0.4.9",
     requiredVersion: '0.0.7',
     contentType: 'video',
     iconurl: 'https://abs.twimg.com/favicons/twitter.3.ico',
@@ -868,6 +868,22 @@ loadLatest = (e)=>t(function*() {
             return console.log(r + ' 关注最新 page' + o + ' 博主' + i.length + '/' + e.length + ' 视频' + a.length), a.length && u('x:cache:latest:' + o, a), a;
         } catch (e) {
             return console.log(r + ' loadLatest 失败: ' + ((null == e ? void 0 : e.message) || e)), [];
+        }
+    })(), loadLikes = (e)=>t(function*() {
+        let t = _(e || {});
+        if (!x(t)) return [];
+        let n = f(e);
+        try {
+            return yield k('Likes', {
+                userId: t.userId,
+                count: 40,
+                includePromotedContent: !1,
+                withClientEventToken: !1,
+                withBirdwatchNotes: !1,
+                withVoice: !0
+            }, t, 'likes', n, !0);
+        } catch (e) {
+            return console.log(r + ' loadLikes 失败: ' + ((null == e ? void 0 : e.message) || e)), [];
         }
     })(), loadFollowing = (e)=>t(function*() {
         let t = _(e || {});
