@@ -57,7 +57,7 @@ WidgetMetadata = {
     description: '在 Rex 里看 X：关注的人最新发布的视频、点进关注的人看他全部视频、我点赞过的视频。需要在设置里填自己的 X Cookie（Mac Chrome 登录 x.com，Network 里复制整行 Cookie，需含 auth_token、ct0、twid），只存在设备本地。',
     author: 'v7777',
     site: 'https://x.com',
-    version: "0.4.0",
+    version: "0.4.1",
     requiredVersion: '0.0.7',
     contentType: 'video',
     iconurl: 'https://abs.twimg.com/favicons/twitter.3.ico',
@@ -800,7 +800,7 @@ loadLatest = (e)=>t(function*() {
                 let e = new Set();
                 try {
                     let t = null;
-                    for(let n = 0; n < 3; n++){
+                    for(let n = 0; n < 5; n++){
                         let n = {
                             userId: o.userId,
                             count: 200,
@@ -826,10 +826,17 @@ loadLatest = (e)=>t(function*() {
                     console.log(r + ' followingIds 失败: ' + ((null == e ? void 0 : e.message) || e));
                 }
                 return e;
-            })(), a = (e)=>l.size ? e.filter((e)=>{
+            })(), a = (e)=>{
+                if (!l.size) return console.log(r + ' 关注名单为空，不过滤'), e;
+                let t = e.filter((e)=>{
                     let t = x(String(e.id));
                     return !!t && l.has(t.authorId);
-                }) : e, _ = a((yield y('HomeLatestTimeline', n({}, e), o, 'latest', i, !1, !0)));
+                });
+                return console.log(r + ' 关注最新过滤: 名单' + l.size + '人, 视频' + e.length + '->' + t.length + ', 作者: ' + t.map((e)=>{
+                    var t;
+                    return null == (t = x(String(e.id))) ? void 0 : t.handle;
+                }).join(' ')), t;
+            }, _ = a((yield y('HomeLatestTimeline', n({}, e), o, 'latest', i, !1, !0)));
             if (1 !== i || _.length >= 12) return _;
             let s = a((yield y('HomeLatestTimeline', n({}, e), o, 'latest', 2, !1, !0))), d = new Set(_.map((e)=>String(e.id)));
             return _.concat(s.filter((e)=>!d.has(String(e.id))));
