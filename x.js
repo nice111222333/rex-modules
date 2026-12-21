@@ -57,7 +57,7 @@ WidgetMetadata = {
     description: '在 Rex 里看 X：关注的人最新发布的视频、点进关注的人看他全部视频、我点赞过的视频。需要在设置里填自己的 X Cookie（Mac Chrome 登录 x.com，Network 里复制整行 Cookie，需含 auth_token、ct0、twid），只存在设备本地。',
     author: 'v7777',
     site: 'https://x.com',
-    version: "0.2.0",
+    version: "0.2.1",
     requiredVersion: '0.0.7',
     contentType: 'video',
     iconurl: 'https://abs.twimg.com/favicons/twitter.3.ico',
@@ -131,7 +131,7 @@ WidgetMetadata = {
         {
             id: 'loadNvpusa',
             title: '女菩萨·X博主精选画廊',
-            subtitle: '画廊全部博主，点进看他的全部视频',
+            subtitle: '画廊蓝标认证博主，点进看他的全部视频',
             functionName: 'loadNvpusa',
             cacheDuration: 86400,
             params: [
@@ -553,7 +553,7 @@ function h() {
             }
         }), t = 'number' == typeof (null == e ? void 0 : e.statusCode) ? e.statusCode : 200;
         if (t >= 400) throw Error('HTTP ' + t + ' archive');
-        let n = 'string' == typeof (null == e ? void 0 : e.data) ? JSON.parse(e.data) : null == e ? void 0 : e.data, o = Array.isArray(n) ? n.filter((e)=>e && e.id && !e.is_blocked && !e.is_suspended) : [];
+        let n = 'string' == typeof (null == e ? void 0 : e.data) ? JSON.parse(e.data) : null == e ? void 0 : e.data, o = Array.isArray(n) ? n.filter((e)=>e && e.id && e.verified && !e.is_blocked && !e.is_suspended) : [];
         return o.sort((e, t)=>(t.total_clicks || 0) - (e.total_clicks || 0)), o;
     })();
 }
