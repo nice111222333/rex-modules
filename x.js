@@ -57,7 +57,7 @@ WidgetMetadata = {
     description: '在 Rex 里看 X：关注的人最新发布的视频、点进关注的人看他全部视频、我点赞过的视频。需要在设置里填自己的 X Cookie（Mac Chrome 登录 x.com，Network 里复制整行 Cookie，需含 auth_token、ct0、twid），只存在设备本地。',
     author: 'v7777',
     site: 'https://x.com',
-    version: "0.4.1",
+    version: "0.4.2",
     requiredVersion: '0.0.7',
     contentType: 'video',
     iconurl: 'https://abs.twimg.com/favicons/twitter.3.ico',
@@ -954,7 +954,7 @@ loadLatest = (e)=>t(function*() {
     })(), loadNvpusaLatest = (e)=>t(function*() {
         let t = _(e || {});
         if (!k(t)) return [];
-        let n = f(e), o = c('x:cache:nvlatest:' + n, 1800000);
+        let n = f(e), o = c('x:cache:nvlatest2:' + n, 1800000);
         if (o && o.length) return o;
         if (d()) return o || [];
         try {
@@ -983,7 +983,7 @@ loadLatest = (e)=>t(function*() {
                 (!t || e.ts > t.ts) && a.set(e.authorId, e);
             }
             let _ = Array.from(a.values());
-            return _.sort((e, t)=>t.heat - e.heat), console.log(r + ' 女菩萨最新 page' + n + ' 博主' + e.length + ' 视频' + _.length), _.slice(0, 40).map(m);
+            return _.sort((e, t)=>t.ts - e.ts), console.log(r + ' 女菩萨最新 page' + n + ' 博主' + e.length + ' 视频' + _.length), _.slice(0, 40).map(m);
         } catch (e) {
             return console.log(r + ' loadNvpusaLatest 失败: ' + ((null == e ? void 0 : e.message) || e)), [];
         }
