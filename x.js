@@ -57,7 +57,7 @@ WidgetMetadata = {
     description: '在 Rex 里看 X：关注的人最新发布的视频、点进关注的人看他全部视频、我点赞过的视频。需要在设置里填自己的 X Cookie（Mac Chrome 登录 x.com，Network 里复制整行 Cookie，需含 auth_token、ct0、twid），只存在设备本地。',
     author: 'v7777',
     site: 'https://x.com',
-    version: "0.6.0",
+    version: "0.6.1",
     requiredVersion: '0.0.7',
     contentType: 'video',
     iconurl: 'https://abs.twimg.com/favicons/twitter.3.ico',
@@ -112,6 +112,12 @@ WidgetMetadata = {
                     name: 'page',
                     title: '页码',
                     type: 'page'
+                },
+                {
+                    name: 'offset',
+                    title: '偏移',
+                    type: 'input',
+                    value: '0'
                 }
             ]
         },
@@ -155,6 +161,12 @@ WidgetMetadata = {
                     name: 'page',
                     title: '页码',
                     type: 'page'
+                },
+                {
+                    name: 'offset',
+                    title: '偏移',
+                    type: 'input',
+                    value: '0'
                 }
             ]
         },
