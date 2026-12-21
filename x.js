@@ -57,7 +57,7 @@ WidgetMetadata = {
     description: '在 Rex 里看 X：关注的人最新发布的视频、点进关注的人看他全部视频、我点赞过的视频。需要在设置里填自己的 X Cookie（Mac Chrome 登录 x.com，Network 里复制整行 Cookie，需含 auth_token、ct0、twid），只存在设备本地。',
     author: 'v7777',
     site: 'https://x.com',
-    version: "0.4.9",
+    version: "0.5.0",
     requiredVersion: '0.0.7',
     contentType: 'video',
     iconurl: 'https://abs.twimg.com/favicons/twitter.3.ico',
@@ -913,9 +913,8 @@ loadLatest = (e)=>t(function*() {
                     fans: (null == (m = t.legacy) ? void 0 : m.followers_count) || 0,
                     item: n({
                         id: o,
-                        type: 'url',
-                        mediaType: 'movie',
-                        link: 'user:' + o,
+                        type: 'person',
+                        mediaType: 'person',
                         avatar: l || void 0,
                         title: r,
                         subtitle: i ? '@' + i : void 0
@@ -962,9 +961,8 @@ loadLatest = (e)=>t(function*() {
                 let t, o, r = (t = String(e.avatar_url || ''), (o = /key=([^&]+)/.exec(t)) ? "https://img.boomboom.nyc.mn/" + decodeURIComponent(o[1]) : t.startsWith('http') ? t : ''), i = e.followers_count ? e.followers_count >= 10000 ? (e.followers_count / 10000).toFixed(1) + '万粉丝' : e.followers_count + '粉丝' : '';
                 return n({
                     id: String(e.id),
-                    type: 'url',
-                    mediaType: 'movie',
-                    link: 'user:' + e.id,
+                    type: 'person',
+                    mediaType: 'person',
                     avatar: r || void 0,
                     title: e.name || e.screen_name,
                     subtitle: [
