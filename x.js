@@ -57,7 +57,7 @@ WidgetMetadata = {
     description: '在 Rex 里看 X：关注的人最新发布的视频、点进关注的人看他全部视频、我点赞过的视频。需要在设置里填自己的 X Cookie（Mac Chrome 登录 x.com，Network 里复制整行 Cookie，需含 auth_token、ct0、twid），只存在设备本地。',
     author: 'v7777',
     site: 'https://x.com',
-    version: "0.4.2",
+    version: "0.4.3",
     requiredVersion: '0.0.7',
     contentType: 'video',
     iconurl: 'https://abs.twimg.com/favicons/twitter.3.ico',
@@ -837,9 +837,14 @@ loadLatest = (e)=>t(function*() {
                     return null == (t = x(String(e.id))) ? void 0 : t.handle;
                 }).join(' ')), t;
             }, _ = a((yield y('HomeLatestTimeline', n({}, e), o, 'latest', i, !1, !0)));
-            if (1 !== i || _.length >= 12) return _;
-            let s = a((yield y('HomeLatestTimeline', n({}, e), o, 'latest', 2, !1, !0))), d = new Set(_.map((e)=>String(e.id)));
-            return _.concat(s.filter((e)=>!d.has(String(e.id))));
+            if (1 !== i) return _;
+            for(let t = 2; t <= 4 && _.length < 20 && !d(); t++){
+                let r = a((yield y('HomeLatestTimeline', n({}, e), o, 'latest', t, !1, !0)));
+                if (!r.length) break;
+                let i = new Set(_.map((e)=>String(e.id)));
+                _ = _.concat(r.filter((e)=>!i.has(String(e.id))));
+            }
+            return _;
         } catch (e) {
             return console.log(r + ' loadLatest 失败: ' + ((null == e ? void 0 : e.message) || e)), [];
         }
