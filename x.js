@@ -57,7 +57,7 @@ WidgetMetadata = {
     description: '在 Rex 里看 X：关注的人最新发布的视频、点进关注的人看他全部视频、我点赞过的视频。需要在设置里填自己的 X Cookie（Mac Chrome 登录 x.com，Network 里复制整行 Cookie，需含 auth_token、ct0、twid），只存在设备本地。',
     author: 'v7777',
     site: 'https://x.com',
-    version: "0.6.6",
+    version: "0.6.7",
     requiredVersion: '0.0.7',
     contentType: 'video',
     iconurl: 'https://abs.twimg.com/favicons/twitter.3.ico',
@@ -939,7 +939,7 @@ loadLatest = (e)=>t(function*() {
         if (!x(t) || !t.userId) return console.log(r + ' Cookie 缺 twid，拿不到自己 ID'), [];
         let o = v(e), i = Number((null == e ? void 0 : e.offset) || 0) || 0;
         try {
-            let e = JSON.parse(String(Widget.storage.get('x:followingRows') || 'null'));
+            let e = JSON.parse(String(Widget.storage.get('x:followingRows2') || 'null'));
             if (e && Date.now() - e.at < 1800000 && Array.isArray(e.items)) return e.items.slice(i);
         } catch (e) {}
         let l = h('following', o);
@@ -956,15 +956,15 @@ loadLatest = (e)=>t(function*() {
             y('following', o, _);
             let v = [], h = new Set();
             for (let e of l){
-                var s, d, c, u, g, m, f;
+                var s, d, c, u, g, m, f, k;
                 let t = w(e);
                 if (!t) continue;
                 let o = String(t.rest_id || '');
-                if (!o || h.has(o)) continue;
+                if (!o || h.has(o) || 'number' == typeof (null == (s = t.legacy) ? void 0 : s.media_count) && 0 === t.legacy.media_count) continue;
                 h.add(o);
-                let r = (null == (s = t.core) ? void 0 : s.name) || (null == (d = t.legacy) ? void 0 : d.name) || o, i = (null == (c = t.core) ? void 0 : c.screen_name) || (null == (u = t.legacy) ? void 0 : u.screen_name) || '', l = String((null == (g = t.avatar) ? void 0 : g.image_url) || (null == (m = t.legacy) ? void 0 : m.profile_image_url_https) || '').replace('_normal.', '_400x400.');
+                let r = (null == (d = t.core) ? void 0 : d.name) || (null == (c = t.legacy) ? void 0 : c.name) || o, i = (null == (u = t.core) ? void 0 : u.screen_name) || (null == (g = t.legacy) ? void 0 : g.screen_name) || '', l = String((null == (m = t.avatar) ? void 0 : m.image_url) || (null == (f = t.legacy) ? void 0 : f.profile_image_url_https) || '').replace('_normal.', '_400x400.');
                 v.push({
-                    fans: (null == (f = t.legacy) ? void 0 : f.followers_count) || 0,
+                    fans: (null == (k = t.legacy) ? void 0 : k.followers_count) || 0,
                     item: n({
                         id: o,
                         type: 'person',
@@ -980,15 +980,15 @@ loadLatest = (e)=>t(function*() {
                 });
             }
             v.sort((e, t)=>t.fans - e.fans);
-            let k = v.map((e)=>e.item);
+            let x = v.map((e)=>e.item);
             try {
-                Widget.storage.set('x:followingRows', JSON.stringify({
+                Widget.storage.set('x:followingRows2', JSON.stringify({
                     at: Date.now(),
-                    items: k
+                    items: x
                 }));
             } catch (e) {}
-            let x = Number((null == e ? void 0 : e.offset) || 0) || 0, I = k.slice(x);
-            return console.log(r + ' Following page' + o + ' users=' + I.length), I;
+            let I = Number((null == e ? void 0 : e.offset) || 0) || 0, S = x.slice(I);
+            return console.log(r + ' Following page' + o + ' users=' + S.length), S;
         } catch (e) {
             return console.log(r + ' loadFollowing 失败: ' + ((null == e ? void 0 : e.message) || e)), [];
         }
