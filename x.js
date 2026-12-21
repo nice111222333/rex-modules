@@ -57,7 +57,7 @@ WidgetMetadata = {
     description: '在 Rex 里看 X：关注的人最新发布的视频、点进关注的人看他全部视频、我点赞过的视频。需要在设置里填自己的 X Cookie（Mac Chrome 登录 x.com，Network 里复制整行 Cookie，需含 auth_token、ct0、twid），只存在设备本地。',
     author: 'v7777',
     site: 'https://x.com',
-    version: "0.4.4",
+    version: "0.4.5",
     requiredVersion: '0.0.7',
     contentType: 'video',
     iconurl: 'https://abs.twimg.com/favicons/twitter.3.ico',
@@ -176,7 +176,7 @@ WidgetMetadata = {
             ]
         },
         {
-            id: 'loadPersonWorks',
+            id: 'musicArtists',
             type: 'person',
             title: '她的全部视频',
             subtitle: '点博主头像进入',
@@ -186,6 +186,12 @@ WidgetMetadata = {
                 {
                     name: 'peopleId',
                     title: '人物ID',
+                    type: 'input',
+                    value: ''
+                },
+                {
+                    name: 'section',
+                    title: '分区',
                     type: 'input',
                     value: ''
                 },
@@ -584,7 +590,7 @@ function u(e, n, o) {
         return 'string' == typeof s ? JSON.parse(s) : s;
     })();
 }
-function b(e) {
+function p(e) {
     let t = [], n = '', o = new Set(), r = (e)=>{
         if (e && 'object' == typeof e) {
             if (Array.isArray(e)) return void e.forEach(r);
@@ -609,23 +615,23 @@ function b(e) {
         cursor: n
     };
 }
-function p(e) {
+function b(e) {
     var t, n, o, r, i, l;
     let a = null == e ? void 0 : e.content, _ = (null == a || null == (n = a.itemContent) || null == (t = n.tweet_results) ? void 0 : t.result) || (null == a || null == (r = a.content) || null == (o = r.tweetResult) ? void 0 : o.result) || (null == a || null == (l = a.itemContent) || null == (i = l.tweetResult) ? void 0 : i.result) || null;
     return _ && 'TweetWithVisibilityResults' === _.__typename && (_ = _.tweet), _ && _.legacy ? _ : null;
 }
-function w(e) {
+function g(e) {
     var t, n;
     let o = null == e ? void 0 : e.content, r = (null == o || null == (n = o.itemContent) || null == (t = n.user_results) ? void 0 : t.result) || null;
     return r && (r.legacy || r.core) ? r : null;
 }
-function g(e) {
-    var t, n, o, r, i, l, a, _, s, d, c, u, b;
-    let p = (null == (n = e.legacy) || null == (t = n.retweeted_status_result) ? void 0 : t.result) || e, w = p.legacy || {}, g = ((null == (o = w.extended_entities) ? void 0 : o.media) || (null == (r = w.entities) ? void 0 : r.media) || []).filter((e)=>'video' === e.type || 'animated_gif' === e.type);
-    if (!g.length) return null;
-    let m = (null == (l = p.core) || null == (i = l.user_results) ? void 0 : i.result) || {}, f = (null == (a = m.core) ? void 0 : a.name) || (null == (_ = m.legacy) ? void 0 : _.name) || '', v = (null == (s = m.core) ? void 0 : s.screen_name) || (null == (d = m.legacy) ? void 0 : d.screen_name) || '', h = String(w.full_text || '').replace(/https:\/\/t\.co\/\S+/g, '').trim(), y = [], k = [];
-    for (let e of g){
-        let t = ((null == (b = e.video_info) ? void 0 : b.variants) || []).filter((e)=>'video/mp4' === e.content_type), n = (e)=>{
+function w(e) {
+    var t, n, o, r, i, l, a, _, s, d, c, u, p;
+    let b = (null == (n = e.legacy) || null == (t = n.retweeted_status_result) ? void 0 : t.result) || e, g = b.legacy || {}, w = ((null == (o = g.extended_entities) ? void 0 : o.media) || (null == (r = g.entities) ? void 0 : r.media) || []).filter((e)=>'video' === e.type || 'animated_gif' === e.type);
+    if (!w.length) return null;
+    let m = (null == (l = b.core) || null == (i = l.user_results) ? void 0 : i.result) || {}, f = (null == (a = m.core) ? void 0 : a.name) || (null == (_ = m.legacy) ? void 0 : _.name) || '', v = (null == (s = m.core) ? void 0 : s.screen_name) || (null == (d = m.legacy) ? void 0 : d.screen_name) || '', h = String(g.full_text || '').replace(/https:\/\/t\.co\/\S+/g, '').trim(), y = [], k = [];
+    for (let e of w){
+        let t = ((null == (p = e.video_info) ? void 0 : p.variants) || []).filter((e)=>'video/mp4' === e.content_type), n = (e)=>{
             let t = /(\d+)x(\d+)/.exec(String(e.url || '')), n = t ? parseInt(t[1], 10) * parseInt(t[2], 10) : 0;
             return 1000 * (e.bitrate || 0) + n;
         };
@@ -638,25 +644,25 @@ function g(e) {
         }
     }
     if (!y.length) return null;
-    let x = '';
+    let I = '';
     try {
-        let e = new Date(w.created_at);
-        isNaN(e.getTime()) || (x = e.getFullYear() + '-' + String(e.getMonth() + 1).padStart(2, '0') + '-' + String(e.getDate()).padStart(2, '0'));
+        let e = new Date(g.created_at);
+        isNaN(e.getTime()) || (I = e.getFullYear() + '-' + String(e.getMonth() + 1).padStart(2, '0') + '-' + String(e.getDate()).padStart(2, '0'));
     } catch (e) {}
     return {
-        tweetId: String(p.rest_id || w.id_str || ''),
+        tweetId: String(b.rest_id || g.id_str || ''),
         title: h.slice(0, 80) || f + ' 的视频',
-        cover: g[0].media_url_https || '',
+        cover: w[0].media_url_https || '',
         author: f,
         handle: v,
         authorId: String(m.rest_id || v || f),
-        ts: Date.parse(w.created_at) || 0,
-        date: x,
+        ts: Date.parse(g.created_at) || 0,
+        date: I,
         urls: y,
         text: h,
-        views: parseInt(String((null == (c = p.views) ? void 0 : c.count) || '0'), 10) || 0,
-        favs: w.favorite_count || 0,
-        heat: (parseInt(String((null == (u = p.views) ? void 0 : u.count) || '0'), 10) || 0) + 10 * (w.favorite_count || 0),
+        views: parseInt(String((null == (c = b.views) ? void 0 : c.count) || '0'), 10) || 0,
+        favs: g.favorite_count || 0,
+        heat: (parseInt(String((null == (u = b.views) ? void 0 : u.count) || '0'), 10) || 0) + 10 * (g.favorite_count || 0),
         lines: k
     };
 }
@@ -706,19 +712,19 @@ function y(e, n, o, i, l, a, _) {
         let t = v(i, l);
         if (l > 1 && !t) return [];
         t && (n.cursor = t);
-        let s = yield u(e, n, o), { entries: d, cursor: c } = b(null == s ? void 0 : s.data);
+        let s = yield u(e, n, o), { entries: d, cursor: c } = p(null == s ? void 0 : s.data);
         h(i, l, c);
-        let w = [], f = new Set();
+        let g = [], f = new Set();
         for (let e of d){
-            let t = p(e);
+            let t = b(e);
             if (!t) continue;
-            let n = g(t);
-            !n || !n.tweetId || f.has(n.tweetId) || (f.add(n.tweetId), w.push(n));
+            let n = w(t);
+            !n || !n.tweetId || f.has(n.tweetId) || (f.add(n.tweetId), g.push(n));
         }
-        let y = w;
+        let y = g;
         if (_) {
             let e = new Map();
-            for (let t of w){
+            for (let t of g){
                 let n = e.get(t.authorId);
                 (!n || t.ts > n.ts) && e.set(t.authorId, t);
             }
@@ -731,7 +737,7 @@ function y(e, n, o, i, l, a, _) {
 function k(e) {
     return !!e.cookie && !!e.ct0 || (console.log(r + ' 未填 Cookie'), !1);
 }
-function x(e) {
+function I(e) {
     try {
         let t = String(Widget.storage.get('tweet:' + e) || '');
         if (!t) return null;
@@ -741,7 +747,7 @@ function x(e) {
         return null;
     }
 }
-function I() {
+function x() {
     return t(function*() {
         let e = yield Widget.http.get('https://img.boomboom.nyc.mn/data/archive.json', {
             headers: {
@@ -768,7 +774,7 @@ function S(e) {
                 withBirdwatchNotes: !1
             }, t), i = null == r || null == (o = r.data) || null == (n = o.tweetResult) ? void 0 : n.result;
             if (i && 'TweetWithVisibilityResults' === i.__typename && (i = i.tweet), !i || !i.legacy) return null;
-            let l = g(i);
+            let l = w(i);
             if (l) try {
                 Widget.storage.set('tweet:' + l.tweetId, JSON.stringify(l));
             } catch (e) {}
@@ -807,9 +813,9 @@ loadLatest = (e)=>t(function*() {
                             includePromotedContent: !1
                         };
                         t && (n.cursor = t);
-                        let r = yield u('Following', n, o), { entries: i, cursor: l } = b(null == r ? void 0 : r.data);
+                        let r = yield u('Following', n, o), { entries: i, cursor: l } = p(null == r ? void 0 : r.data);
                         for (let t of i){
-                            let n = w(t);
+                            let n = g(t);
                             n && n.rest_id && e.add(String(n.rest_id));
                         }
                         if (!l || l === t) break;
@@ -829,12 +835,12 @@ loadLatest = (e)=>t(function*() {
             })(), a = (e)=>{
                 if (!l.size) return console.log(r + ' 关注名单为空，不过滤'), e;
                 let t = e.filter((e)=>{
-                    let t = x(String(e.id));
+                    let t = I(String(e.id));
                     return !!t && l.has(t.authorId);
                 });
                 return console.log(r + ' 关注最新过滤: 名单' + l.size + '人, 视频' + e.length + '->' + t.length + ', 作者: ' + t.map((e)=>{
                     var t;
-                    return null == (t = x(String(e.id))) ? void 0 : t.handle;
+                    return null == (t = I(String(e.id))) ? void 0 : t.handle;
                 }).join(' ')), t;
             }, _ = a((yield y('HomeLatestTimeline', n({}, e), o, 'latest', i, !1, !0)));
             if (1 !== i) return _;
@@ -877,17 +883,17 @@ loadLatest = (e)=>t(function*() {
         };
         i && (l.cursor = i);
         try {
-            let e = yield u('Following', l, t), { entries: i, cursor: _ } = b(null == e ? void 0 : e.data);
+            let e = yield u('Following', l, t), { entries: i, cursor: _ } = p(null == e ? void 0 : e.data);
             h('following', o, _);
             let f = [], v = new Set();
             for (let e of i){
-                var a, s, d, c, p, g, m;
-                let t = w(e);
+                var a, s, d, c, b, w, m;
+                let t = g(e);
                 if (!t) continue;
                 let o = String(t.rest_id || '');
                 if (!o || v.has(o)) continue;
                 v.add(o);
-                let r = (null == (a = t.core) ? void 0 : a.name) || (null == (s = t.legacy) ? void 0 : s.name) || o, i = (null == (d = t.core) ? void 0 : d.screen_name) || (null == (c = t.legacy) ? void 0 : c.screen_name) || '', l = String((null == (p = t.avatar) ? void 0 : p.image_url) || (null == (g = t.legacy) ? void 0 : g.profile_image_url_https) || '').replace('_normal.', '_400x400.');
+                let r = (null == (a = t.core) ? void 0 : a.name) || (null == (s = t.legacy) ? void 0 : s.name) || o, i = (null == (d = t.core) ? void 0 : d.screen_name) || (null == (c = t.legacy) ? void 0 : c.screen_name) || '', l = String((null == (b = t.avatar) ? void 0 : b.image_url) || (null == (w = t.legacy) ? void 0 : w.profile_image_url_https) || '').replace('_normal.', '_400x400.');
                 f.push({
                     fans: (null == (m = t.legacy) ? void 0 : m.followers_count) || 0,
                     item: n({
@@ -932,7 +938,7 @@ loadLatest = (e)=>t(function*() {
         _(e || {});
         let t = f(e);
         try {
-            let e = yield I(), o = e.slice((t - 1) * 40, 40 * t);
+            let e = yield x(), o = e.slice((t - 1) * 40, 40 * t);
             return console.log(r + ' 女菩萨 page' + t + ' 共' + e.length + ' 本页' + o.length), o.map((e)=>{
                 let t, o, r = (t = String(e.avatar_url || ''), (o = /key=([^&]+)/.exec(t)) ? "https://img.boomboom.nyc.mn/" + decodeURIComponent(o[1]) : t.startsWith('http') ? t : ''), i = e.followers_count ? e.followers_count >= 10000 ? (e.followers_count / 10000).toFixed(1) + '万粉丝' : e.followers_count + '粉丝' : '';
                 return n({
@@ -961,7 +967,7 @@ loadLatest = (e)=>t(function*() {
         if (o && o.length) return o;
         if (d()) return o || [];
         try {
-            let e = (yield I()).slice((n - 1) * 6, 6 * n), o = [];
+            let e = (yield x()).slice((n - 1) * 6, 6 * n), o = [];
             for (let n of e)try {
                 let e = yield u('UserVideoTimeline', {
                     userId: String(n.id),
@@ -970,11 +976,11 @@ loadLatest = (e)=>t(function*() {
                     withClientEventToken: !1,
                     withBirdwatchNotes: !1,
                     withVoice: !0
-                }, t), { entries: r } = b(null == e ? void 0 : e.data);
+                }, t), { entries: r } = p(null == e ? void 0 : e.data);
                 for (let e of r){
-                    let t = p(e);
+                    let t = b(e);
                     if (!t) continue;
-                    let n = g(t);
+                    let n = w(t);
                     n && n.tweetId && o.push(n);
                 }
             } catch (e) {
@@ -997,7 +1003,7 @@ loadLatest = (e)=>t(function*() {
         if (n && n.length) return n;
         if (d()) return n || [];
         try {
-            let e = (yield I()).slice(0, 6), n = [];
+            let e = (yield x()).slice(0, 6), n = [];
             for (let o of e)try {
                 let e = yield u('UserVideoTimeline', {
                     userId: String(o.id),
@@ -1006,11 +1012,11 @@ loadLatest = (e)=>t(function*() {
                     withClientEventToken: !1,
                     withBirdwatchNotes: !1,
                     withVoice: !0
-                }, t), { entries: r } = b(null == e ? void 0 : e.data);
+                }, t), { entries: r } = p(null == e ? void 0 : e.data);
                 for (let e of r){
-                    let t = p(e);
+                    let t = b(e);
                     if (!t) continue;
-                    let o = g(t);
+                    let o = w(t);
                     o && o.tweetId && n.push(o);
                 }
             } catch (e) {
@@ -1033,7 +1039,9 @@ loadLatest = (e)=>t(function*() {
     })(), loadPersonWorks = (e)=>t(function*() {
         let t = _(e || {}), i = String((null == e ? void 0 : e.peopleId) || '').replace(/^user:/, '').trim();
         if (!/^\d+$/.test(i) || !k(t)) return console.log(r + ' loadPersonWorks 无效 peopleId: ' + i), [];
-        let l = f(e), a = new Set(), s = [], d = (e)=>{
+        let l = f(e);
+        console.log(r + ' loadPersonWorks peopleId=' + i + ' section=' + String((null == e ? void 0 : e.section) || ''));
+        let a = new Set(), s = [], d = (e)=>{
             for (let t of e)a.has(String(t.id)) || (a.add(String(t.id)), s.push(t));
         };
         try {
@@ -1114,7 +1122,7 @@ loadLatest = (e)=>t(function*() {
         }
         let l = /^x:(\d+)$/.exec(t);
         if (!l) return console.log(r + ' loadDetail 非本站 link，沉默: ' + t.slice(0, 60)), [];
-        let a = x(l[1]) || (yield S(l[1]));
+        let a = I(l[1]) || (yield S(l[1]));
         if (!a) return {
             id: l[1],
             type: 'detail',
@@ -1161,7 +1169,7 @@ loadLatest = (e)=>t(function*() {
     })(), loadResource = (e)=>t(function*() {
         let t = String((null == e ? void 0 : e.link) || ''), n = String((null == e ? void 0 : e.id) || ''), o = /^x:(\d+)(?::(\d+))?$/.exec(t.trim()) || /^x:(\d+)(?::(\d+))?$/.exec(n.trim());
         if (o || (o = /^(\d+):(\d+)$/.exec(n.trim())), !o) return console.log(r + ' loadResource 非本站 id/link，沉默: ' + (t || n).slice(0, 60)), [];
-        let i = x(o[1]);
+        let i = I(o[1]);
         if (i || (i = yield S(o[1])), !i) return console.log(r + ' loadResource 无缓存且现拉失败 ' + o[1]), [];
         let l = o[2] ? parseInt(o[2], 10) : 0;
         if (0 === l && i.lines && i.lines.length) return console.log(r + ' 线路 ' + i.lines.map((e)=>e.name).join('/')), i.lines.map((e, t)=>({
