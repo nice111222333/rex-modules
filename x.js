@@ -57,7 +57,7 @@ WidgetMetadata = {
     description: '在 Rex 里看 X：关注的人最新发布的视频、点进关注的人看他全部视频、我点赞过的视频。需要在设置里填自己的 X Cookie（Mac Chrome 登录 x.com，Network 里复制整行 Cookie，需含 auth_token、ct0、twid），只存在设备本地。',
     author: 'v7777',
     site: 'https://x.com',
-    version: "0.5.1",
+    version: "0.5.2",
     requiredVersion: '0.0.7',
     contentType: 'video',
     iconurl: 'https://abs.twimg.com/favicons/twitter.3.ico',
@@ -695,10 +695,10 @@ function m(e) {
         }
     }
     if (!y.length) return null;
-    let x = '';
+    let I = '';
     try {
         let e = new Date(g.created_at);
-        isNaN(e.getTime()) || (x = e.getFullYear() + '-' + String(e.getMonth() + 1).padStart(2, '0') + '-' + String(e.getDate()).padStart(2, '0'));
+        isNaN(e.getTime()) || (I = e.getFullYear() + '-' + String(e.getMonth() + 1).padStart(2, '0') + '-' + String(e.getDate()).padStart(2, '0'));
     } catch (e) {}
     return {
         tweetId: String(b.rest_id || g.id_str || ''),
@@ -708,7 +708,7 @@ function m(e) {
         handle: f,
         authorId: String(m.rest_id || f || v),
         ts: Date.parse(g.created_at) || 0,
-        date: x,
+        date: I,
         urls: y,
         text: h,
         views: parseInt(String((null == (c = b.views) ? void 0 : c.count) || '0'), 10) || 0,
@@ -785,10 +785,10 @@ function k(e, n, o, i, l, a, _) {
         return console.log(r + ' ' + e + ' page' + l + ' entries=' + d.length + ' videos=' + k.length), k;
     })();
 }
-function x(e) {
+function I(e) {
     return !!e.cookie && !!e.ct0 || (console.log(r + ' 未填 Cookie'), !1);
 }
-function I(e) {
+function x(e) {
     try {
         let t = String(Widget.storage.get('tweet:' + e) || '');
         if (!t) return null;
@@ -814,7 +814,7 @@ function S() {
 function A(e) {
     return t(function*() {
         let t = s();
-        if (!x(t)) return null;
+        if (!I(t)) return null;
         try {
             var n, o;
             let r = yield p('TweetResultByRestId', {
@@ -837,7 +837,7 @@ function A(e) {
 }
 loadLatest = (e)=>t(function*() {
         let n = _(e || {});
-        if (!x(n)) return [];
+        if (!I(n)) return [];
         let o = f(e), i = c('x:cache:latest:' + o, 1800000);
         if (i && i.length) return i;
         if (d()) return i || [];
@@ -907,7 +907,7 @@ loadLatest = (e)=>t(function*() {
         }
     })(), loadLikes = (e)=>t(function*() {
         let t = _(e || {});
-        if (!x(t)) return [];
+        if (!I(t)) return [];
         let n = f(e);
         try {
             return yield k('Likes', {
@@ -922,8 +922,9 @@ loadLatest = (e)=>t(function*() {
             return console.log(r + ' loadLikes 失败: ' + ((null == e ? void 0 : e.message) || e)), [];
         }
     })(), loadFollowing = (e)=>t(function*() {
+        if (null == e ? void 0 : e.peopleId) return loadPersonWorks(e);
         let t = _(e || {});
-        if (!x(t) || !t.userId) return console.log(r + ' Cookie 缺 twid，拿不到自己 ID'), [];
+        if (!I(t) || !t.userId) return console.log(r + ' Cookie 缺 twid，拿不到自己 ID'), [];
         let o = f(e), i = h('following', o);
         if (o > 1 && !i) return [];
         let l = {
@@ -969,7 +970,7 @@ loadLatest = (e)=>t(function*() {
         }
     })(), loadGenreList = (e)=>t(function*() {
         let t = _(e || {});
-        if (!x(t)) return [];
+        if (!I(t)) return [];
         let i = String((null == e ? void 0 : e.genreId) || '').trim(), l = /^user:(\d+)$/.exec(i) || /^(\d+)$/.exec(i);
         if (!l) return console.log(r + ' loadGenreList 未知 genreId: ' + i), [];
         let a = f(e);
@@ -989,6 +990,7 @@ loadLatest = (e)=>t(function*() {
             return console.log(r + ' loadGenreList 失败: ' + ((null == e ? void 0 : e.message) || e)), [];
         }
     })(), loadNvpusa = (e)=>t(function*() {
+        if (null == e ? void 0 : e.peopleId) return loadPersonWorks(e);
         _(e || {});
         let t = f(e);
         try {
@@ -1016,7 +1018,7 @@ loadLatest = (e)=>t(function*() {
         }
     })(), loadNvpusaLatest = (e)=>t(function*() {
         let t = _(e || {});
-        if (!x(t)) return [];
+        if (!I(t)) return [];
         let n = f(e), o = c('x:cache:nvlatest4:' + n, 1800000);
         if (o && o.length) return o;
         if (d()) return o || [];
@@ -1052,7 +1054,7 @@ loadLatest = (e)=>t(function*() {
         }
     })(), loadCarousel = (e)=>t(function*() {
         let t = _(e || {});
-        if (!x(t)) return [];
+        if (!I(t)) return [];
         let n = c('x:cache:carousel', 1800000);
         if (n && n.length) return n;
         if (d()) return n || [];
@@ -1085,7 +1087,7 @@ loadLatest = (e)=>t(function*() {
         }
     })(), loadPersonWorks = (e)=>t(function*() {
         let t = _(e || {}), i = String((null == e ? void 0 : e.peopleId) || '').replace(/^user:/, '').trim();
-        if (!/^\d+$/.test(i) || !x(t)) return console.log(r + ' loadPersonWorks 无效 peopleId: ' + i), [];
+        if (!/^\d+$/.test(i) || !I(t)) return console.log(r + ' loadPersonWorks 无效 peopleId: ' + i), [];
         let l = f(e);
         if (console.log(r + ' loadPersonWorks peopleId=' + i + ' section=' + String((null == e ? void 0 : e.section) || '')), (null == e ? void 0 : e.section) === 'artists') return [];
         if ((null == e ? void 0 : e.section) === 'profile') return [
@@ -1130,7 +1132,7 @@ loadLatest = (e)=>t(function*() {
         let t = String(e || '').trim(), i = /^user:(\d+)$/.exec(t);
         if (i) {
             let e = s(), l = [];
-            if (x(e)) {
+            if (I(e)) {
                 let t = new Set(), n = (e)=>{
                     for (let n of e)t.has(String(n.id)) || (t.add(String(n.id)), l.push(n));
                 };
@@ -1182,7 +1184,7 @@ loadLatest = (e)=>t(function*() {
         }
         let l = /^x:(\d+)$/.exec(t);
         if (!l) return console.log(r + ' loadDetail 非本站 link，沉默: ' + t.slice(0, 60)), [];
-        let a = I(l[1]) || (yield A(l[1]));
+        let a = x(l[1]) || (yield A(l[1]));
         if (!a) return {
             id: l[1],
             type: 'detail',
@@ -1229,7 +1231,7 @@ loadLatest = (e)=>t(function*() {
     })(), loadResource = (e)=>t(function*() {
         let t = String((null == e ? void 0 : e.link) || ''), n = String((null == e ? void 0 : e.id) || ''), o = /^x:(\d+)(?::(\d+))?$/.exec(t.trim()) || /^x:(\d+)(?::(\d+))?$/.exec(n.trim());
         if (o || (o = /^(\d+):(\d+)$/.exec(n.trim())), !o) return console.log(r + ' loadResource 非本站 id/link，沉默: ' + (t || n).slice(0, 60)), [];
-        let i = I(o[1]);
+        let i = x(o[1]);
         if (i || (i = yield A(o[1])), !i) return console.log(r + ' loadResource 无缓存且现拉失败 ' + o[1]), [];
         let l = o[2] ? parseInt(o[2], 10) : 0;
         if (0 === l && i.lines && i.lines.length) return console.log(r + ' 线路 ' + i.lines.map((e)=>e.name).join('/')), i.lines.map((e, t)=>({
