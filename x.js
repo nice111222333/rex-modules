@@ -929,7 +929,7 @@ loadLatest = (e)=>t(function*() {
         if (o > 1 && !i) return [];
         let l = {
             userId: t.userId,
-            count: 40,
+            count: 200,
             includePromotedContent: !1,
             withGrokTranslatedBio: !0
         };
