@@ -57,7 +57,7 @@ WidgetMetadata = {
     description: '在 Rex 里看 X：关注的人最新发布的视频、点进关注的人看他全部视频、我点赞过的视频。需要在设置里填自己的 X Cookie（Mac Chrome 登录 x.com，Network 里复制整行 Cookie，需含 auth_token、ct0、twid），只存在设备本地。',
     author: 'v7777',
     site: 'https://x.com',
-    version: "0.3.7",
+    version: "0.3.8",
     requiredVersion: '0.0.7',
     contentType: 'video',
     iconurl: 'https://abs.twimg.com/favicons/twitter.3.ico',
@@ -862,9 +862,9 @@ loadLatest = (e)=>t(function*() {
                 g.push({
                     fans: (null == (y = t.legacy) ? void 0 : y.followers_count) || 0,
                     item: n({
-                        id: o,
-                        type: 'person',
-                        mediaType: 'person',
+                        id: 'user:' + o,
+                        type: 'url',
+                        mediaType: 'albumList',
                         avatar: l || void 0,
                         title: r,
                         link: 'user:' + o,
@@ -908,9 +908,9 @@ loadLatest = (e)=>t(function*() {
             return console.log(r + ' 女菩萨 page' + t + ' 共' + e.length + ' 本页' + o.length), o.map((e)=>{
                 let t, o, r = (t = String(e.avatar_url || ''), (o = /key=([^&]+)/.exec(t)) ? "https://img.boomboom.nyc.mn/" + decodeURIComponent(o[1]) : t.startsWith('http') ? t : ''), i = e.followers_count ? e.followers_count >= 10000 ? (e.followers_count / 10000).toFixed(1) + '万粉丝' : e.followers_count + '粉丝' : '';
                 return n({
-                    id: String(e.id),
-                    type: 'person',
-                    mediaType: 'person',
+                    id: 'user:' + e.id,
+                    type: 'url',
+                    mediaType: 'albumList',
                     avatar: r || void 0,
                     title: e.name || e.screen_name,
                     link: 'user:' + e.id,
@@ -1023,10 +1023,10 @@ loadLatest = (e)=>t(function*() {
     })(), loadDetail = (e)=>t(function*() {
         let t = String(e || '').trim(), i = /^user:(\d+)$/.exec(t);
         if (i) {
-            let e = s(), t = [];
+            let e = s(), n = [];
             if (h(e)) {
-                let n = new Set(), o = (e)=>{
-                    for (let o of e)n.has(String(o.id)) || (n.add(String(o.id)), t.push(o));
+                let t = new Set(), o = (e)=>{
+                    for (let o of e)t.has(String(o.id)) || (t.add(String(o.id)), n.push(o));
                 };
                 try {
                     for(let t = 1; t <= 2; t++){
@@ -1043,7 +1043,7 @@ loadLatest = (e)=>t(function*() {
                 } catch (e) {
                     console.log(r + ' loadDetail user UserVideoTimeline 失败: ' + ((null == e ? void 0 : e.message) || e));
                 }
-                if (t.length < 10) try {
+                if (n.length < 10) try {
                     for(let t = 1; t <= 1; t++){
                         let n = yield f('UserMedia', {
                             userId: i[1],
@@ -1059,7 +1059,15 @@ loadLatest = (e)=>t(function*() {
                     console.log(r + ' loadDetail user UserMedia 失败: ' + ((null == e ? void 0 : e.message) || e));
                 }
             }
-            return console.log(r + ' 博主 ' + i[1] + ' 视频共 ' + t.length), t;
+            return console.log(r + ' 博主 ' + i[1] + ' 视频共 ' + n.length), {
+                id: 'user:' + i[1],
+                type: 'url',
+                link: t,
+                mediaType: 'albumList',
+                title: '她的全部视频',
+                description: n.length ? '共 ' + n.length + ' 条' : '没拉到视频',
+                childItems: n
+            };
         }
         let l = /^x:(\d+)$/.exec(t);
         if (!l) return console.log(r + ' loadDetail 非本站 link，沉默: ' + t.slice(0, 60)), [];
