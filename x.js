@@ -57,7 +57,7 @@ WidgetMetadata = {
     description: '在 Rex 里看 X：关注的人最新发布的视频、点进关注的人看他全部视频、我点赞过的视频。需要在设置里填自己的 X Cookie（Mac Chrome 登录 x.com，Network 里复制整行 Cookie，需含 auth_token、ct0、twid），只存在设备本地。',
     author: 'v7777',
     site: 'https://x.com',
-    version: "0.7.1",
+    version: "0.7.2",
     requiredVersion: '0.0.7',
     contentType: 'video',
     iconurl: 'https://abs.twimg.com/favicons/twitter.3.ico',
@@ -1091,7 +1091,7 @@ loadLatest = (e)=>t(function*() {
                 let t = JSON.parse(String(Widget.storage.get('x:followingRows2') || 'null'));
                 t && Array.isArray(t.items) && (e = t.items.map((e)=>String(e.id)));
             } catch (e) {}
-            Array.isArray(e) && e.length || (e = yield I(t)), Array.isArray(e) || (e = []);
+            Array.isArray(e) && e.length || (e = Array.from((yield I(t))));
             let n = e.slice(0, 20).map((e)=>({
                     id: e,
                     screen_name: e
