@@ -57,7 +57,7 @@ WidgetMetadata = {
     description: '在 Rex 里看 X：关注的人最新发布的视频、点进关注的人看他全部视频、我点赞过的视频。需要在设置里填自己的 X Cookie（Mac Chrome 登录 x.com，Network 里复制整行 Cookie，需含 auth_token、ct0、twid），只存在设备本地。',
     author: 'v7777',
     site: 'https://x.com',
-    version: "0.6.1",
+    version: "0.6.2",
     requiredVersion: '0.0.7',
     contentType: 'video',
     iconurl: 'https://abs.twimg.com/favicons/twitter.3.ico',
@@ -1128,7 +1128,7 @@ loadLatest = (e)=>t(function*() {
         try {
             d((yield k('UserVideoTimeline', {
                 userId: i,
-                count: 40,
+                count: 100,
                 includePromotedContent: !1,
                 withClientEventToken: !1,
                 withBirdwatchNotes: !1,
@@ -1140,7 +1140,7 @@ loadLatest = (e)=>t(function*() {
         if (1 === l && s.length < 10) try {
             d((yield k('UserMedia', {
                 userId: i,
-                count: 40,
+                count: 100,
                 includePromotedContent: !1,
                 withClientEventToken: !1,
                 withBirdwatchNotes: !1,
