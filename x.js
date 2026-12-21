@@ -994,7 +994,7 @@ loadLatest = (e)=>t(function*() {
         _(e || {});
         let t = f(e);
         try {
-            let e = yield S(), o = e.slice((t - 1) * 40, 40 * t);
+            let e = yield S(), o = e.slice((t - 1) * 300, 300 * t);
             return console.log(r + ' 女菩萨 page' + t + ' 共' + e.length + ' 本页' + o.length), o.map((e)=>{
                 let t, o, r = (t = String(e.avatar_url || ''), (o = /key=([^&]+)/.exec(t)) ? "https://img.boomboom.nyc.mn/" + decodeURIComponent(o[1]) : t.startsWith('http') ? t : ''), i = e.followers_count ? e.followers_count >= 10000 ? (e.followers_count / 10000).toFixed(1) + '万粉丝' : e.followers_count + '粉丝' : '';
                 return n({
